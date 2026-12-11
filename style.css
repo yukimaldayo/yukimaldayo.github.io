@@ -1,3 +1,13 @@
 .news { list-style: none; padding: 0; max-width: 600px; margin: 0 auto; text-align: left; }
 .news li { padding: 8px 4px; border-bottom: 1px solid #ddd; }
 .news .date { color: #888; margin-right: 12px; font-size: 0.9em; }
+
+@font-face {
+  font-family: "Keifont";
+  src: url("./keifont.ttf") format("truetype");
+  font-display: swap;
+}
+
+body {
+  font-family: "Keifont", "Hiragino Maru Gothic ProN", sans-serif;
+}
