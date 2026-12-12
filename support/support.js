@@ -54,7 +54,13 @@ function openTicket(id) {
     snap.forEach((d) => {
       const m = d.data();
       const p = document.createElement("p");
-      p.textContent = (m.senderName || "不明") + ": " + m.text;
+      if (m.senderPhotoURL) {
+        const img = document.createElement("img");
+        img.src = m.senderPhotoURL; img.width = 24; img.height = 24;
+        img.style.borderRadius = "50%"; img.style.verticalAlign = "middle";
+        p.appendChild(img); p.appendChild(document.createTextNode(" "));
+      }
+      p.appendChild(document.createTextNode((m.senderName || "不明") + ": " + m.text));
       box.appendChild(p);
     });
   });
@@ -98,6 +104,7 @@ document.getElementById("sendBtn").onclick = async () => {
   await addDoc(collection(db, "tickets", ticketId, "messages"), {
     text, senderUid: currentUser.uid,
     senderName: currentUser.displayName || currentUser.email,
+    senderPhotoURL: currentUser.photoURL || "",
     createdAt: serverTimestamp()
   });
 };
