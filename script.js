@@ -4,6 +4,6 @@ document.head.appendChild(Object.assign(document.createElement("script"), {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Yukimalのホームページ",
-    "url": "https://github.io"
+    "url": "https://yukimaldayo.github.io"
   })
 }));
