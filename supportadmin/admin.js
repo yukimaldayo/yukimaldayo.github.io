@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, addDoc, collection,
-  query, orderBy, onSnapshot, serverTimestamp, updateDoc
+  query, orderBy, onSnapshot, serverTimestamp, updateDoc, deleteDoc, getDocs
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -25,7 +25,7 @@ let stopMessages = null;
 function statusLabel(status) {
   if (status === "human") return "人間の担当者を呼んでいます";
   if (status === "closed") return "完了";
-  return "Bot対応中";
+  return "対応中";
 }
 
 function openTicket(id, data) {
@@ -106,4 +106,15 @@ document.getElementById("closeBtn").onclick = async () => {
   if (!ticketId) return;
   await updateDoc(doc(db, "tickets", ticketId), { status: "closed" });
   statusEl.textContent = "問い合わせを完了にしました。";
+};
+
+document.getElementById("deleteBtn").onclick = async () => {
+  if (!ticketId) return;
+  if (!confirm("この問い合わせを削除しますか？")) return;
+  const msgs = await getDocs(collection(db, "tickets", ticketId, "messages"));
+  for (const d of msgs.docs) await deleteDoc(d.ref);
+  await deleteDoc(doc(db, "tickets", ticketId));
+  ticketId = null;
+  document.getElementById("messages").innerHTML = "";
+  statusEl.textContent = "問い合わせを削除しました。";
 };
