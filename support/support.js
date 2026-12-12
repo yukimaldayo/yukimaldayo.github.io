@@ -4,9 +4,10 @@ import {
   getFirestore, doc, getDoc, setDoc, addDoc, collection,
   query, orderBy, onSnapshot, serverTimestamp, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getAI, GoogleAIBackend, getGenerativeModel } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
 
 const firebaseConfig = {
-  apiKey: "ここに自分のapiKeyを貼る",
+  apiKey: "AIzaSyD4M-o7M8zPnoN2Ix8pYHA4PxUNgJw9AV0",
   authDomain: "yukimal-id.firebaseapp.com",
   projectId: "yukimal-id",
   storageBucket: "yukimal-id.firebasestorage.app",
@@ -40,10 +41,19 @@ async function ensureTicket(user) {
   return ref.id;
 }
 
-function botReply(text) {
-  if (text.includes("ログイン")) return "ログインできない場合は、メールアドレスとパスワードをご確認ください。解決しない場合は「人間の担当者を呼ぶ」を押してください。";
-  if (text.includes("削除")) return "アカウント削除はYukimal IDのページから行えます。";
-  return "ご質問ありがとうございます。詳しく教えていただけますか？解決しない場合は「人間の担当者を呼ぶ」を押してください。";
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+const model = getGenerativeModel(ai, { model: "gemini-2.5-flash" });
+
+async function botReply(text) {
+  try {
+    const result = await model.generateContent(
+      "あなたはYukimalのサイトのサポートBotです。丁寧な日本語で短く答えてください。" +
+      "解決できない場合は「人間の担当者を呼ぶ」ボタンを案内してください。質問: " + text
+    );
+    return result.response.text();
+  } catch (e) {
+    return "申し訳ありません。現在Botが応答できません。「人間の担当者を呼ぶ」を押してください。";
+  }
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -80,7 +90,7 @@ document.getElementById("sendBtn").onclick = async () => {
     createdAt: serverTimestamp()
   });
   await addDoc(collection(db, "tickets", ticketId, "messages"), {
-    text: botReply(text), senderUid: "bot", senderName: "サポートBot",
+    text: await botReply(text), senderUid: "bot", senderName: "サポートBot",
     createdAt: serverTimestamp()
   });
 };
