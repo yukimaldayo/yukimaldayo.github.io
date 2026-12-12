@@ -92,6 +92,7 @@ document.getElementById("deleteBtn").onclick = async () => {
 };
 
 onAuthStateChanged(auth, (user) => {
+  document.getElementById("loading").hidden = true;
   document.getElementById("loggedOut").hidden = !!user;
   document.getElementById("loggedIn").hidden = !user;
   if (user) {
