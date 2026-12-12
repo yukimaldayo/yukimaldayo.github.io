@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app-check.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -15,7 +16,12 @@ const firebaseConfig = {
   appId: "1:900105392815:web:70b424c3f67487b7f23a5a"
 };
 
-const auth = getAuth(initializeApp(firebaseConfig));
+const app = initializeApp(firebaseConfig);
+initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider("6LcF_0UuAAAAADXgbguj3Pn9JHX0I4X7ueLLwdxW"),
+  isTokenAutoRefreshEnabled: true
+});
+const auth = getAuth(app);
 const msg = document.getElementById("msg");
 
 const errors = {
@@ -97,7 +103,18 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById("displayName").value = user.displayName || "";
     document.getElementById("photoURL").value = user.photoURL || "";
     const icon = document.getElementById("icon");
+    const initialIcon = document.getElementById("initialIcon");
     icon.hidden = !user.photoURL;
-    if (user.photoURL) icon.src = user.photoURL;
+    initialIcon.hidden = !!user.photoURL;
+    if (user.photoURL) {
+      icon.src = user.photoURL;
+    } else {
+      const name = user.displayName || user.email || "?";
+      initialIcon.textContent = name.charAt(0).toUpperCase();
+      const colors = ["#e53935", "#8e24aa", "#3949ab", "#00897b", "#fb8c00", "#6d4c41", "#546e7a"];
+      let hash = 0;
+      for (const c of name) hash = (hash * 31 + c.codePointAt(0)) >>> 0;
+      initialIcon.style.background = colors[hash % colors.length];
+    }
   }
 });
