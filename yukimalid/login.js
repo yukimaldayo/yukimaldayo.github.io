@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app-check.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup,
@@ -71,9 +72,17 @@ document.getElementById("verifyBtn").onclick = async () => {
 document.getElementById("profileBtn").onclick = async () => {
   msg.textContent = "";
   try {
+    let photoURL = auth.currentUser.photoURL;
+    const file = document.getElementById("iconFile").files[0];
+    if (file) {
+      const storage = getStorage(app);
+      const iconRef = ref(storage, "icons/" + auth.currentUser.uid);
+      await uploadBytes(iconRef, file);
+      photoURL = await getDownloadURL(iconRef);
+    }
     await updateProfile(auth.currentUser, {
       displayName: document.getElementById("displayName").value.trim() || null,
-      photoURL: document.getElementById("photoURL").value.trim() || null
+      photoURL
     });
     msg.textContent = "保存しました。";
     location.reload();
@@ -102,7 +111,6 @@ onAuthStateChanged(auth, (user) => {
       user.emailVerified ? "メールアドレスは確認済みです。" : "メールアドレスは未確認です。";
     document.getElementById("verifyBtn").hidden = user.emailVerified;
     document.getElementById("displayName").value = user.displayName || "";
-    document.getElementById("photoURL").value = user.photoURL || "";
     const icon = document.getElementById("icon");
     const initialIcon = document.getElementById("initialIcon");
     icon.hidden = !user.photoURL;
