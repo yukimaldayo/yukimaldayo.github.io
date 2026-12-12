@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD4M-o7M8zPnoN2Ix8pYHA4PxUNgJw9AV0"",
+  apiKey: "AIzaSyD4M-o7M8zPnoN2Ix8pYHA4PxUNgJw9AV0",
   authDomain: "yukimal-id.firebaseapp.com",
   projectId: "yukimal-id",
   storageBucket: "yukimal-id.firebasestorage.app",
