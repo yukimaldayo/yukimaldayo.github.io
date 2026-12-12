@@ -1,5 +1,4 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app-check.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup,
@@ -75,10 +74,11 @@ document.getElementById("profileBtn").onclick = async () => {
     let photoURL = auth.currentUser.photoURL;
     const file = document.getElementById("iconFile").files[0];
     if (file) {
-      const storage = getStorage(app);
-      const iconRef = ref(storage, "icons/" + auth.currentUser.uid);
-      await uploadBytes(iconRef, file);
-      photoURL = await getDownloadURL(iconRef);
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement("canvas");
+      canvas.width = 128; canvas.height = 128;
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, 128, 128);
+      photoURL = canvas.toDataURL("image/jpeg", 0.8);
     }
     await updateProfile(auth.currentUser, {
       displayName: document.getElementById("displayName").value.trim() || null,
