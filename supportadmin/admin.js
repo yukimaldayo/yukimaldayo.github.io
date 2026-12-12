@@ -68,6 +68,7 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
+  currentUser.iconData = snap.data().iconData || "";
   statusEl.textContent = "adminとしてログイン中です。人間を呼んでいる問い合わせが上に来ます。";
   const q = query(collection(db, "tickets"), orderBy("createdAt", "desc"));
   onSnapshot(q, (snap) => {
@@ -104,7 +105,7 @@ document.getElementById("sendBtn").onclick = async () => {
     text,
     senderUid: currentUser.uid,
     senderName: "Yukimal（人間の担当者）",
-    senderPhotoURL: currentUser.photoURL || "",
+    senderPhotoURL: currentUser.iconData || currentUser.photoURL || "",
     createdAt: serverTimestamp()
   });
 };
