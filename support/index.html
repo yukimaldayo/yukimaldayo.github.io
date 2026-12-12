@@ -1,1 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート</title>
+<link rel="icon" href="/file/media/image/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="support.css">
+</head>
+<body>
+<div class="box">
+  <h1>サポート</h1>
+  <p id="status">読み込み中です。</p>
 
+  <div id="needLogin" hidden>
+    <p>サポートを利用するには、Yukimal IDでログインしてください。</p>
+    <p><a href="/yukimalid/">ログインする</a></p>
+  </div>
+
+  <div id="main" hidden>
+    <div id="messages"></div>
+    <input id="text" type="text" placeholder="メッセージを入力してください">
+    <button id="sendBtn">送信する</button>
+    <button id="humanBtn">人間の担当者を呼ぶ</button>
+  </div>
+
+  <p><a href="/">ホームに戻る</a></p>
+</div>
+<script type="module" src="support.js"></script>
+</body>
+</html>
