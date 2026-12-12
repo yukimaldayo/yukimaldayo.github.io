@@ -7,7 +7,7 @@ import {
 import { getAI, GoogleAIBackend, getGenerativeModel } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
 
 const firebaseConfig = {
-  apiKey: "ここに自分のapiKeyを貼る",
+  apiKey: "AIzaSyD4M-o7M8zPnoN2Ix8pYHA4PxUNgJw9AV0",
   authDomain: "yukimal-id.firebaseapp.com",
   projectId: "yukimal-id",
   storageBucket: "yukimal-id.firebasestorage.app",
