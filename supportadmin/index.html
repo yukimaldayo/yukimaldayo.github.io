@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート管理</title>
+<link rel="stylesheet" href="support.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+<h1>サポート管理</h1>
+<p id="status">読み込み中です。</p>
+
+<div id="needLogin" hidden>
+  <p>管理画面を利用するには、Yukimal IDでログインしてください。</p>
+  <p><a href="../yukimalid/">ログインする</a></p>
+</div>
+
+<div id="main" hidden>
+  <h2>問い合わせ一覧</h2>
+  <div id="tickets"></div>
+
+  <h2 id="ticketTitle">問い合わせを選んでください</h2>
+  <div id="messages"></div>
+  <p>
+    <input id="text" type="text" placeholder="返信を入力" size="40">
+    <button id="sendBtn">返信する</button>
+  </p>
+  <p>
+    <button id="closeBtn">この問い合わせを完了にする</button>
+  </p>
+</div>
+
+<p><a href="../">ホームに戻る</a></p>
+</body>
+</html>
