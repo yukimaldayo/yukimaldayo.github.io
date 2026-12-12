@@ -7,7 +7,7 @@ import {
 import { getAI, GoogleAIBackend, getGenerativeModel } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-ai.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD4M-o7M8zPnoN2Ix8pYHA4PxUNgJw9AV0",
+  apiKey: "ここに自分のapiKeyを貼る",
   authDomain: "yukimal-id.firebaseapp.com",
   projectId: "yukimal-id",
   storageBucket: "yukimal-id.firebasestorage.app",
@@ -52,7 +52,8 @@ async function botReply(text) {
     );
     return result.response.text();
   } catch (e) {
-    return "申し訳ありません。現在Botが応答できません。「人間の担当者を呼ぶ」を押してください。";
+    console.error(e);
+    return "申し訳ありません。現在Botが応答できません。（" + (e.code || e.message || e) + "）「人間の担当者を呼ぶ」を押してください。";
   }
 }
 
