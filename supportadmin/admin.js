@@ -40,7 +40,13 @@ function openTicket(id, data) {
     snap.forEach((d) => {
       const m = d.data();
       const p = document.createElement("p");
-      p.textContent = (m.senderName || "不明") + ": " + m.text;
+      if (m.senderPhotoURL) {
+        const img = document.createElement("img");
+        img.src = m.senderPhotoURL; img.width = 24; img.height = 24;
+        img.style.borderRadius = "50%"; img.style.verticalAlign = "middle";
+        p.appendChild(img); p.appendChild(document.createTextNode(" "));
+      }
+      p.appendChild(document.createTextNode((m.senderName || "不明") + ": " + m.text));
       box.appendChild(p);
     });
   });
@@ -98,6 +104,7 @@ document.getElementById("sendBtn").onclick = async () => {
     text,
     senderUid: currentUser.uid,
     senderName: "Yukimal（人間の担当者）",
+    senderPhotoURL: currentUser.photoURL || "",
     createdAt: serverTimestamp()
   });
 };
