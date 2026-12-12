@@ -1,0 +1,5 @@
+body { text-align: center; padding: 24px 16px; }
+.box { max-width: 360px; margin: 0 auto; }
+input { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px; font-size: 16px; }
+button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 16px; cursor: pointer; }
+#msg { color: #c00; min-height: 1.4em; }

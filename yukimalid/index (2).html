@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yukimal ID ログイン</title>
+<link rel="icon" href="/file/media/image/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="box">
+  <h1>Yukimal ID</h1>
+  <p>Yukimal IDにログインしてください。</p>
+
+  <div id="loggedOut">
+    <button id="googleBtn">Googleでログイン</button>
+    <p>または、メールアドレスでログインしてください。</p>
+    <input id="email" type="email" placeholder="メールアドレス">
+    <input id="password" type="password" placeholder="パスワード（6文字以上）">
+    <button id="loginBtn">ログイン</button>
+    <button id="registerBtn">新しく登録する</button>
+  </div>
+
+  <div id="loggedIn" hidden>
+    <p id="who"></p>
+    <button id="logoutBtn">ログアウト</button>
+  </div>
+
+  <p id="msg"></p>
+  <p><a href="/">ホームに戻る</a></p>
+</div>
+
+<script type="module" src="login.js"></script>
+</body>
+</html>
