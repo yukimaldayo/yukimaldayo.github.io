@@ -72,6 +72,8 @@ onAuthStateChanged(auth, async (user) => {
   document.getElementById("main").hidden = !user;
   if (!user) { statusEl.textContent = "未ログインです。"; return; }
   const role = await ensureUserDoc(user);
+  const userSnap = await getDoc(doc(db, "users", user.uid));
+  user.iconData = userSnap.exists() ? (userSnap.data().iconData || "") : "";
   statusEl.textContent = "ログイン中です（ロール: " + role + "）。お気軽にご相談ください。";
   const q = query(collection(db, "tickets"), where("ownerUid", "==", user.uid));
   onSnapshot(q, async (snap) => {
@@ -104,7 +106,7 @@ document.getElementById("sendBtn").onclick = async () => {
   await addDoc(collection(db, "tickets", ticketId, "messages"), {
     text, senderUid: currentUser.uid,
     senderName: currentUser.displayName || currentUser.email,
-    senderPhotoURL: currentUser.photoURL || "",
+    senderPhotoURL: currentUser.iconData || currentUser.photoURL || "",
     createdAt: serverTimestamp()
   });
 };
