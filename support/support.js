@@ -3,7 +3,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gst
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, addDoc, collection,
-  query, orderBy, onSnapshot, serverTimestamp, updateDoc
+  query, where, orderBy, onSnapshot, serverTimestamp, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -25,6 +25,7 @@ const db = getFirestore(app);
 const statusEl = document.getElementById("status");
 let ticketId = null;
 let currentUser = null;
+let stopMessages = null;
 
 async function ensureUserDoc(user) {
   const ref = doc(db, "users", user.uid);
@@ -36,27 +37,18 @@ async function ensureUserDoc(user) {
   return snap.data().role || "user";
 }
 
-async function ensureTicket(user) {
+async function createTicket(user) {
   const ref = await addDoc(collection(db, "tickets"), {
-    ownerUid: user.uid,
-    status: "bot",
-    createdAt: serverTimestamp()
+    ownerUid: user.uid, status: "human", createdAt: serverTimestamp()
   });
   return ref.id;
 }
 
-onAuthStateChanged(auth, async (user) => {
-  currentUser = user;
-  document.getElementById("needLogin").hidden = !!user;
-  document.getElementById("main").hidden = !user;
-  if (!user) { statusEl.textContent = "未ログインです。"; return; }
-
-  const role = await ensureUserDoc(user);
-  statusEl.textContent = "ログイン中です（ロール: " + role + "）。お気軽にご相談ください。";
-  ticketId = await ensureTicket(user);
-
-  const q = query(collection(db, "tickets", ticketId, "messages"), orderBy("createdAt"));
-  onSnapshot(q, (snap) => {
+function openTicket(id) {
+  ticketId = id;
+  if (stopMessages) stopMessages();
+  const q = query(collection(db, "tickets", id, "messages"), orderBy("createdAt"));
+  stopMessages = onSnapshot(q, (snap) => {
     const box = document.getElementById("messages");
     box.innerHTML = "";
     snap.forEach((d) => {
@@ -66,7 +58,37 @@ onAuthStateChanged(auth, async (user) => {
       box.appendChild(p);
     });
   });
+}
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  document.getElementById("needLogin").hidden = !!user;
+  document.getElementById("main").hidden = !user;
+  if (!user) { statusEl.textContent = "未ログインです。"; return; }
+  const role = await ensureUserDoc(user);
+  statusEl.textContent = "ログイン中です（ロール: " + role + "）。お気軽にご相談ください。";
+  const q = query(collection(db, "tickets"), where("ownerUid", "==", user.uid));
+  onSnapshot(q, async (snap) => {
+    const box = document.getElementById("tickets");
+    box.innerHTML = "";
+    const docs = [];
+    snap.forEach((d) => docs.push(d));
+    docs.sort((a,b)=>((b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)));
+    if (!docs.length) { openTicket(await createTicket(user)); return; }
+    docs.forEach((d, i) => {
+      const btn = document.createElement("button");
+      const when = d.data().createdAt?.toDate ? d.data().createdAt.toDate().toLocaleString("ja-JP") : "";
+      btn.textContent = "問い合わせ " + (docs.length - i) + " / " + when;
+      btn.onclick = () => openTicket(d.id);
+      box.appendChild(btn);
+    });
+    if (!ticketId || !docs.some(d=>d.id===ticketId)) openTicket(docs[0].id);
+  });
 });
+
+document.getElementById("newBtn").onclick = async () => {
+  if (currentUser) openTicket(await createTicket(currentUser));
+};
 
 document.getElementById("sendBtn").onclick = async () => {
   const input = document.getElementById("text");
