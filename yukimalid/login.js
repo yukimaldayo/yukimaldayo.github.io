@@ -2,7 +2,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 import {
   getAuth, GoogleAuthProvider, signInWithPopup,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  signOut, onAuthStateChanged
+  signOut, onAuthStateChanged, updateProfile,
+  sendEmailVerification, deleteUser
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -24,7 +25,8 @@ const errors = {
   "auth/email-already-in-use": "そのメールアドレスは既に登録されています。ログインしてください。",
   "auth/invalid-credential": "メールアドレスまたはパスワードが正しくありません。",
   "auth/popup-closed-by-user": "Googleの画面が閉じられました。",
-  "auth/unauthorized-domain": "このドメインは承認済みドメインに登録されていません。"
+  "auth/unauthorized-domain": "このドメインは承認済みドメインに登録されていません。",
+  "auth/requires-recent-login": "安全のため、もう一度ログインしてからお試しください。"
 };
 const showError = (e) => { msg.textContent = errors[e.code] || ("エラーが発生しました: " + e.code); };
 
@@ -45,11 +47,43 @@ document.getElementById("loginBtn").onclick = async () => {
 
 document.getElementById("registerBtn").onclick = async () => {
   msg.textContent = "";
-  try { await createUserWithEmailAndPassword(auth, email(), password()); }
-  catch (e) { showError(e); }
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email(), password());
+    await sendEmailVerification(cred.user);
+    msg.textContent = "登録しました。確認メールを送信しましたので、メールをご確認ください。";
+  } catch (e) { showError(e); }
+};
+
+document.getElementById("verifyBtn").onclick = async () => {
+  msg.textContent = "";
+  try {
+    await sendEmailVerification(auth.currentUser);
+    msg.textContent = "確認メールを送信しました。メールをご確認ください。";
+  } catch (e) { showError(e); }
+};
+
+document.getElementById("profileBtn").onclick = async () => {
+  msg.textContent = "";
+  try {
+    await updateProfile(auth.currentUser, {
+      displayName: document.getElementById("displayName").value.trim() || null,
+      photoURL: document.getElementById("photoURL").value.trim() || null
+    });
+    msg.textContent = "保存しました。";
+    location.reload();
+  } catch (e) { showError(e); }
 };
 
 document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+document.getElementById("deleteBtn").onclick = async () => {
+  if (!confirm("アカウントを削除しますか？この操作は取り消せません。")) return;
+  msg.textContent = "";
+  try {
+    await deleteUser(auth.currentUser);
+    msg.textContent = "アカウントを削除しました。";
+  } catch (e) { showError(e); }
+};
 
 onAuthStateChanged(auth, (user) => {
   document.getElementById("loggedOut").hidden = !!user;
@@ -57,5 +91,13 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
     document.getElementById("who").textContent =
       "ログイン中です: " + (user.displayName || user.email);
+    document.getElementById("verified").textContent =
+      user.emailVerified ? "メールアドレスは確認済みです。" : "メールアドレスは未確認です。";
+    document.getElementById("verifyBtn").hidden = user.emailVerified;
+    document.getElementById("displayName").value = user.displayName || "";
+    document.getElementById("photoURL").value = user.photoURL || "";
+    const icon = document.getElementById("icon");
+    icon.hidden = !user.photoURL;
+    if (user.photoURL) icon.src = user.photoURL;
   }
 });
