@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app-check.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup,
@@ -71,18 +72,18 @@ document.getElementById("verifyBtn").onclick = async () => {
 document.getElementById("profileBtn").onclick = async () => {
   msg.textContent = "";
   try {
-    let photoURL = auth.currentUser.photoURL;
     const file = document.getElementById("iconFile").files[0];
     if (file) {
       const bitmap = await createImageBitmap(file);
       const canvas = document.createElement("canvas");
       canvas.width = 128; canvas.height = 128;
       canvas.getContext("2d").drawImage(bitmap, 0, 0, 128, 128);
-      photoURL = canvas.toDataURL("image/jpeg", 0.8);
+      const iconData = canvas.toDataURL("image/jpeg", 0.8);
+      await setDoc(doc(getFirestore(app), "users", auth.currentUser.uid),
+        { iconData }, { merge: true });
     }
     await updateProfile(auth.currentUser, {
-      displayName: document.getElementById("displayName").value.trim() || null,
-      photoURL
+      displayName: document.getElementById("displayName").value.trim() || null
     });
     msg.textContent = "保存しました。";
     location.reload();
@@ -112,6 +113,11 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById("verifyBtn").hidden = user.emailVerified;
     document.getElementById("displayName").value = user.displayName || "";
     const icon = document.getElementById("icon");
+    getDoc(doc(getFirestore(app), "users", user.uid)).then((snap) => {
+      const data = snap.exists() ? snap.data().iconData : null;
+      if (data) { icon.src = data; icon.hidden = false;
+        document.getElementById("initialIcon").hidden = true; }
+    }).catch(() => {});
     const initialIcon = document.getElementById("initialIcon");
     icon.hidden = !user.photoURL;
     initialIcon.hidden = !!user.photoURL;
