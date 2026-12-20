@@ -29,9 +29,35 @@
     <p id="who"></p>
     <p id="verified"></p>
     <button id="verifyBtn">確認メールを送る</button>
-    <input id="displayName" type="text" placeholder="名前">
-    <input id="iconFile" type="file" accept="image/*">
-    <button id="profileBtn">名前とアイコンを保存する</button>
+
+    <section id="usernameSetup" hidden>
+      <h2>ユーザー名を決めてください</h2>
+      <p>英数字と _ の3〜20文字です。あとから変更できません。大文字・小文字の違いだけの名前は同じ名前として扱います。</p>
+      <input id="username" type="text" placeholder="例: yukimal" maxlength="20" autocomplete="username">
+      <button id="claimUsernameBtn">このユーザー名で登録する</button>
+    </section>
+
+    <section id="profileBox" hidden>
+      <h2>公開プロフィール</h2>
+      <p id="publicId"></p>
+      <input id="displayName" type="text" placeholder="表示名" maxlength="40">
+      <textarea id="bio" placeholder="自己紹介（300文字まで）" maxlength="300" rows="4"></textarea>
+      <label class="check"><input id="isDeveloper" type="checkbox"> 開発者としてゲームを投稿する</label>
+      <input id="iconFile" type="file" accept="image/*">
+      <button id="profileBtn">プロフィールを保存する</button>
+    </section>
+
+    <section id="moderationBox" hidden>
+      <h2>アカウントの状態</h2>
+      <p id="moderationText"></p>
+      <p>内容に心当たりがない場合は、サポートで「異議申し立て」を選んで連絡してください。</p>
+    </section>
+
+    <section>
+      <h2>ライブラリ</h2>
+      <ul id="libraryList"><li>読み込み中です。</li></ul>
+    </section>
+
     <button id="logoutBtn">ログアウト</button>
     <button id="deleteBtn">アカウントを削除する</button>
   </div>

@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function modExists() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/moderation/$(request.auth.uid));
+    }
+    function modData() {
+      return get(/databases/$(database)/documents/moderation/$(request.auth.uid)).data;
+    }
+    function isRestricted(scope) {
+      return modExists()
+        && modData().status in ['restricted', 'banned']
+        && scope in modData().scopes
+        && (!('until' in modData()) || modData().until == null || modData().until > request.time);
+    }
+    function validProfile(data) {
+      return data.username is string
+        && data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        && data.usernameLower == data.username.lower()
+        && data.displayName is string && data.displayName.size() <= 40
+        && data.bio is string && data.bio.size() <= 300
+        && data.iconData is string && data.iconData.size() <= 200000
+        && data.isDeveloper is bool;
+    }
+
+    // 非公開。メールアドレス等を含むので読み取りを緩めないこと。
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'user';
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // 公開プロフィール。作成は usernames 予約票と同一トランザクションでのみ成立する。
+    match /profiles/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && validProfile(request.resource.data)
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && validProfile(request.resource.data)
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.usernameLower == resource.data.usernameLower);
+      allow delete: if isAdmin();
+    }
+
+    // ユーザー名の予約票。作成は profiles と同一トランザクションでのみ成立する。
+    match /usernames/{name} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && name == name.lower()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && !(name in ['admin', 'support', 'official', 'yukimal-official', 'yukimal_id', 'system', 'moderator', 'staff'])
+        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.usernameLower == name;
+      allow update, delete: if isAdmin();
+    }
+
+    // 所有ゲーム。本人は読むだけ。書けるのは運営/サーバー側だけ。
+    match /library/{uid}/games/{gameId} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // 実績。最初はクライアント申告でよい。
+    match /achievements/{uid}/games/{gameId} {
+      allow read: if true;
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // BAN / Warn。本人は読めるが書けない。
+    match /moderation/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+      match /history/{id} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow create: if isAdmin();
+        allow update, delete: if false;
+      }
+    }
+
+    match /tickets/{ticketId} {
+      allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && (!isRestricted('support')
+            || request.resource.data.category == 'appeal');
+      allow update: if isAdmin() || (signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.status == resource.data.status);
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if signedIn() &&
+          (get(/databases/$(database)/documents/tickets/$(ticketId)).data.ownerUid == request.auth.uid || isAdmin());
+        allow create: if signedIn() &&
+          (get(/databases/$(database)/documents/tickets/$(ticketId)).data.ownerUid == request.auth.uid || isAdmin())
+          && request.resource.data.senderUid == request.auth.uid;
+        allow update, delete: if isAdmin();
+      }
+    }
+  }
+}
