@@ -6,3 +6,26 @@ body { text-align: center; padding: 24px 16px; }
 input, textarea { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px; font-size: 16px; }
 button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 16px; cursor: pointer; }
 textarea { resize: vertical; font: inherit; }
+.msg-head { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.msg-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #888; color: #fff; font-size: 13px; font-weight: bold; }
+.msg-icon-img { border-radius: 50%; vertical-align: middle; object-fit: cover; }
+.msg-name-link { color: inherit; text-decoration: none; }
+.msg-name-link:hover { text-decoration: underline; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 999px; color: #fff; }
+.badge-admin { background: #dc2626; }
+.badge-official { background: #1d9bf0; }
+.badge-moderator { background: #7c3aed; }
+.badge-developer { background: #16a34a; }
+.badge svg { width: 13px; height: 13px; fill: #fff; }
+.badge.icon-only { width: 24px; height: 24px; padding: 0; justify-content: center; border-radius: 50%; }
+.badge-owner { background: #111827; color: #fbbf24; border: 1px solid #fbbf24; }
+.badge-owner svg { fill: #fbbf24; }
+.badge-ownerchan { background: #111827; color: #f472b6; border: 1px solid #f472b6; }
+.badge-ownerchan svg { fill: #f472b6; }
+.badge-staff { background: #0891b2; }
+.badge-unei { background: #ea580c; }
+.badge-support { background: #0d9488; }
+.badge-beta { background: #ca8a04; }
+.badge-early { background: #db2777; }
+.badge-supporter { background: #65a30d; }
+.badge-assistant { background: #6366f1; }
