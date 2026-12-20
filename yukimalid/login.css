@@ -15,3 +15,28 @@ section h2 { text-align:center; font-size:20px; }
 .check input { display:inline; width:auto; }
 #libraryList { padding-left:20px; }
 #moderationBox { border:1px solid #c00; padding:12px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; padding: 2px 9px; border-radius: 999px; color: #fff; }
+.badge-admin { background: #dc2626; }
+.badge-official { background: #1d9bf0; }
+.badge-moderator { background: #7c3aed; }
+.badge-owner { background: #111827; color: #fbbf24; border: 1px solid #fbbf24; }
+.badge-owner svg { fill: #fbbf24; }
+.badge-ownerchan { background: #111827; color: #f472b6; border: 1px solid #f472b6; }
+.badge-ownerchan svg { fill: #f472b6; }
+.badge-staff { background: #0891b2; }
+.badge-unei { background: #ea580c; }
+.badge svg { width: 13px; height: 13px; fill: #fff; }
+.badge.icon-only { width: 24px; height: 24px; padding: 0; justify-content: center; border-radius: 50%; }
+.badge-owner { background: #111827; color: #fbbf24; border: 1px solid #fbbf24; }
+.badge-owner svg { fill: #fbbf24; }
+.badge-ownerchan { background: #111827; color: #f472b6; border: 1px solid #f472b6; }
+.badge-ownerchan svg { fill: #f472b6; }
+.badge-staff { background: #0891b2; }
+.badge-unei { background: #ea580c; }
+.badge-support { background: #0d9488; }
+.badge-beta { background: #ca8a04; }
+.badge-early { background: #db2777; }
+.badge-supporter { background: #65a30d; }
+.badge-assistant { background: #6366f1; }
+.badge-developer { background: #16a34a; }
+#badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
