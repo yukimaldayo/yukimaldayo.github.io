@@ -40,3 +40,7 @@ section h2 { text-align:center; font-size:20px; }
 .badge-assistant { background: #6366f1; }
 .badge-developer { background: #16a34a; }
 #badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+#moderationBox { border-width: 2px; border-radius: 8px; background: #fff5f5; }
+#moderationText { white-space: pre-line; line-height: 1.7; font-weight: bold; }
+button { min-height: 44px; }
