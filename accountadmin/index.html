@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アカウント管理</title>
+<link rel="stylesheet" href="../support/support.css">
+<style>
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .row button { width: auto; }
+  .danger { background: #dc2626; color: #fff; border: none; border-radius: 6px; }
+  .warn-btn { background: #ea580c; color: #fff; border: none; border-radius: 6px; }
+  .ok-btn { background: #16a34a; color: #fff; border: none; border-radius: 6px; }
+  .badge-toggle { opacity: .35; cursor: pointer; border: none; }
+  .badge-toggle.on { opacity: 1; outline: 2px solid #333; }
+  #detail { text-align: left; }
+  select, input[type="number"] { padding: 8px; font-size: 16px; margin: 4px; }
+  label { display: inline-block; margin: 4px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>アカウント管理</h1>
+  <p id="status">読み込み中…</p>
+  <div id="needLogin" hidden>
+    <p>ログインが必要です。</p>
+    <button onclick="location.href='../yukimalid/index.html'">Yukimal IDでログイン</button>
+  </div>
+  <div id="main" hidden>
+    <input id="search" type="text" placeholder="ユーザー名で検索（例: muse）">
+    <button id="searchBtn">検索</button>
+    <button id="listBtn">全アカウント一覧</button>
+    <div id="results"></div>
+    <hr>
+    <div id="detail"></div>
+  </div>
+  <button onclick="location.href='../admin/index.html'">管理者向けツールに戻る</button>
+</div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
