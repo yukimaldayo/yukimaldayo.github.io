@@ -16,6 +16,13 @@
   #detail { text-align: left; }
   select, input[type="number"] { padding: 8px; font-size: 16px; margin: 4px; }
   label { display: inline-block; margin: 4px; }
+  button { min-height: 44px; }
+  .row button { flex: 1 1 40%; }
+  .account-item { text-align: left; overflow-wrap: anywhere; }
+  .mod-detail { white-space: pre-line; line-height: 1.7; background: #fff5f5;
+    border: 1px solid #dc2626; border-radius: 8px; padding: 10px 12px; }
+  #status { font-weight: bold; }
+  .badge-toggle { min-height: 36px; padding: 6px 10px; }
 </style>
 </head>
 <body>
@@ -27,9 +34,10 @@
     <button onclick="location.href='../yukimalid/index.html'">Yukimal IDでログイン</button>
   </div>
   <div id="main" hidden>
-    <input id="search" type="text" placeholder="ユーザー名で検索（例: muse）">
+    <input id="search" type="text" placeholder="ユーザー名（@なし）またはuidで検索（例: muse）">
     <button id="searchBtn">検索</button>
-    <button id="listBtn">全アカウント一覧</button>
+    <button id="listBtn">全アカウント一覧（旧アカウント含む）</button>
+    <input id="filter" type="text" placeholder="一覧を絞り込み（名前・メール・uid）">
     <div id="results"></div>
     <hr>
     <div id="detail"></div>
