@@ -29,3 +29,13 @@ textarea { resize: vertical; font: inherit; }
 .badge-early { background: #db2777; }
 .badge-supporter { background: #65a30d; }
 .badge-assistant { background: #6366f1; }
+
+button { min-height: 44px; }
+.confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+.confirm-box { background: #fff; color: #111; border-radius: 12px; padding: 20px;
+  max-width: 420px; width: 100%; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.confirm-text { white-space: pre-line; line-height: 1.7; text-align: left; margin: 0 0 16px; }
+.confirm-row { display: flex; gap: 10px; }
+.confirm-row button { flex: 1; width: auto; margin: 0; min-height: 48px; font-size: 16px; }
+.confirm-ok { background: #dc2626; color: #fff; border: none; border-radius: 8px; font-weight: bold; }
