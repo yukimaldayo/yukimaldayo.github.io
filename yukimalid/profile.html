@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yukimal ID プロフィール</title>
+<link rel="icon" href="/file/media/image/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="box">
+  <h1>Yukimal ID</h1>
+
+  <p id="loading">読み込み中です。</p>
+
+  <div id="profileView" hidden>
+    <img id="icon" alt="アイコン" width="80" height="80" hidden>
+    <div id="initialIcon" hidden></div>
+    <h2 id="displayName"></h2>
+    <p id="username"></p>
+    <p id="developer" hidden>開発者アカウント</p>
+    <p id="bio"></p>
+  </div>
+
+  <p id="msg"></p>
+  <p><a href="./">Yukimal IDに戻る</a></p>
+  <p><a href="/">ホームに戻る</a></p>
+</div>
+
+<script type="module" src="profile.js"></script>
+</body>
+</html>
