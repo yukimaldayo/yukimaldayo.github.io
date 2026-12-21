@@ -14,6 +14,13 @@
   <p>Yukimal IDにログインしてください。</p>
 
   <p id="loading">読み込み中です。</p>
+  <section id="userSearchBox">
+    <h2>ユーザー検索</h2>
+    <input id="userSearchInput" type="search" placeholder="ユーザー名・表示名で検索">
+    <button id="userSearchBtn" type="button">検索する</button>
+    <ul id="userSearchResults"></ul>
+    <p id="userSearchEmpty" hidden>該当するユーザーが見つかりませんでした。</p>
+  </section>
   <div id="loggedOut" hidden>
     <button id="googleBtn">Googleでログイン</button>
     <button id="githubBtn">GitHubでログイン</button>
@@ -41,6 +48,13 @@
       <button id="verifyReloadBtn" type="button">確認が終わったらここを押す</button>
     </div>
     <p id="verifiedOk" hidden>✓ メールアドレスは確認済みです。</p>
+    <section id="notificationsBox">
+      <h2>通知 <span id="notificationBadge" class="unread-badge" hidden></span></h2>
+      <ul id="notificationsList"></ul>
+      <p id="notificationsEmpty" hidden>通知はまだありません。</p>
+      <button id="markAllReadBtn" type="button">すべて既読にする</button>
+      <p><a href="../support/">サポートを開く</a> <span id="supportUnreadBadge" class="unread-badge" hidden></span></p>
+    </section>
 
     <section id="usernameSetup" hidden>
       <h2>ユーザー名を決めてください</h2>
@@ -53,9 +67,18 @@
       <h2>公開プロフィール</h2>
       <p id="publicId"></p>
       <p><a id="myProfileLink" href="profile.html">自分の公開プロフィールを見る</a></p>
+      <p id="registeredAt"></p>
       <input id="displayName" type="text" placeholder="表示名" maxlength="40">
       <textarea id="bio" placeholder="自己紹介（300文字まで）" maxlength="300" rows="4"></textarea>
       <label class="check"><input id="isDeveloper" type="checkbox"> 開発者アカウントにする</label>
+      <label class="check"><input id="isPrivate" type="checkbox"> 非公開アカウントにする（本人と管理者以外にプロフィール詳細を見せません）</label>
+      <label class="check"><input id="showOnline" type="checkbox" checked> オンライン状態・最終ログインを表示する</label>
+      <h3>リンク集（https:// のURLのみ）</h3>
+      <input id="linkYoutube" type="url" placeholder="YouTubeのURL" maxlength="300">
+      <input id="linkX" type="url" placeholder="XのURL" maxlength="300">
+      <input id="linkGithub" type="url" placeholder="GitHubのURL" maxlength="300">
+      <input id="linkTwitch" type="url" placeholder="TwitchのURL" maxlength="300">
+      <input id="linkWebsite" type="url" placeholder="WebサイトのURL" maxlength="300">
       <input id="iconFile" type="file" accept="image/*">
       <label>テーマ色
         <input id="themeColor" type="color" value="#1d9bf0">
@@ -67,6 +90,12 @@
       <img id="backgroundPreview" alt="背景画像のプレビュー" hidden>
       <button id="backgroundRemoveBtn" type="button" hidden>背景画像を削除する</button>
       <button id="profileBtn">プロフィールを保存する</button>
+    </section>
+
+    <section id="blocksBox">
+      <h2>ブロック中</h2>
+      <ul id="blocksList"></ul>
+      <p id="blocksEmpty" hidden>ブロックしているユーザーはいません。</p>
     </section>
 
     <section id="moderationBox" hidden>

@@ -92,3 +92,21 @@ body.has-background .profile-card { background: rgba(255,255,255,.92); box-shado
 .achievement-icon { border-radius: 8px; object-fit: cover; }
 .achievement-date, .achievement-extra { font-size: 13px; color: #666; }
 section h3 { text-align: center; }
+
+/* ---- 2026-12-21 機能追加2 ---- */
+.unread-badge { display:inline-block; min-width:22px; padding:1px 7px; border-radius:999px;
+  background:#dc2626; color:#fff; font-size:13px; font-weight:bold; vertical-align:middle; }
+#notificationsList, #userSearchResults, #blocksList, #profileLinks { list-style:none; padding:0; text-align:left; }
+.notification-item { padding:10px; border-bottom:1px solid #eee; line-height:1.6; }
+.notification-item.unread { background:#eff6ff; font-weight:bold; }
+.notification-date, .search-username, .profile-meta-sub { font-size:13px; color:#666; }
+.search-item, .block-item { display:flex; align-items:center; gap:10px; padding:6px 0; }
+.search-icon { border-radius:50%; object-fit:cover; }
+.block-item button { width:auto; margin:0 0 0 auto; min-height:40px; }
+#profileLinks li { margin:6px 0; overflow-wrap:anywhere; }
+#profileMeta { color:#555; line-height:1.7; white-space:pre-line; }
+#privateNotice { border:1px solid #d97706; background:#fffbeb; border-radius:8px; padding:10px; }
+.profile-actions { display:flex; gap:8px; }
+.profile-actions button { flex:1; }
+select { display:block; width:100%; box-sizing:border-box; margin:8px 0; padding:10px; font-size:16px; }
+.online-dot { color:#16a34a; font-weight:bold; }

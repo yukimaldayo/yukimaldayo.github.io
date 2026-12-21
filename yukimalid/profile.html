@@ -21,7 +21,26 @@
     <p id="username"></p>
     <p id="badges"></p>
     <p id="bio"></p>
+    <p id="profileMeta"></p>
+    <p id="privateNotice" hidden></p>
+    <ul id="profileLinks"></ul>
     <button id="followBtn" type="button" hidden>フォローする</button>
+    <div class="profile-actions">
+      <button id="blockBtn" type="button" hidden>ブロックする</button>
+      <button id="reportBtn" type="button" hidden>通報する</button>
+    </div>
+    <section id="reportBox" hidden>
+      <h3>このユーザーを通報する</h3>
+      <select id="reportCategory">
+        <option value="spam">スパム・荒らし</option>
+        <option value="harassment">嫌がらせ</option>
+        <option value="impersonation">なりすまし</option>
+        <option value="inappropriate">不適切な内容</option>
+        <option value="other">その他</option>
+      </select>
+      <textarea id="reportDetail" placeholder="詳細（任意・1000文字まで）" maxlength="1000" rows="4"></textarea>
+      <button id="reportSendBtn" type="button">通報を送信する</button>
+    </section>
     <p id="followCounts"></p>
     <div class="follow-count-btns">
       <button id="followingListBtn" type="button">フォロー中一覧</button>
@@ -40,7 +59,7 @@
   </div>
 
   <p id="msg"></p>
-  <p><a href="./">Yukimal IDに戻る</a></p>
+  <p><a href="./">Yukimal IDに戻る（ユーザー検索はこちら）</a></p>
   <p><a href="/">ホームに戻る</a></p>
 </div>
 
