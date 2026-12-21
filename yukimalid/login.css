@@ -85,7 +85,11 @@ body.has-background .profile-card { background: rgba(255,255,255,.92); box-shado
 #badges .badge { box-shadow: 0 0 0 2px var(--theme); }
 .follow-count-btns { display: flex; gap: 8px; }
 .follow-count-btns button { flex: 1; }
-#followList, #achievementsList { list-style: none; padding: 0; text-align: left; }
+#followList, #friendList, #achievementsList { list-style: none; padding: 0; text-align: left; }
+.follow-count-btns { flex-wrap: wrap; }
+.follow-count-btns button { min-width: 100px; }
+.friend-profile-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; flex-wrap: wrap; }
+.friend-profile-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .follow-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
 .follow-icon { border-radius: 50%; object-fit: cover; }
 .achievement-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #eee; }
