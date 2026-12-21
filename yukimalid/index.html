@@ -24,18 +24,38 @@
   <div id="loggedOut" hidden>
     <button id="googleBtn">Googleでログイン</button>
     <button id="githubBtn">GitHubでログイン</button>
-    <p>または、メールアドレスでログインしてください。</p>
-    <input id="email" type="email" placeholder="メールアドレス">
-    <input id="password" type="password" placeholder="パスワード（6文字以上）">
-    <button id="loginBtn">ログイン</button>
-    <button id="registerBtn">新しく登録する</button>
-    <button id="forgotBtn" type="button">パスワードを忘れた方はこちら</button>
-    <section id="resetBox" hidden>
-      <h2>パスワードの再設定</h2>
-      <p>登録したメールアドレスを入力してください。再設定用のリンクをメールで送ります。</p>
-      <input id="resetEmail" type="email" placeholder="メールアドレス" autocomplete="email">
-      <button id="resetBtn" type="button">再設定メールを送る</button>
-    </section>
+    <p>または、メールアドレスでログインしてください。ログイン方法を選んでください。</p>
+    <div class="login-method-tabs" role="tablist" aria-label="ログイン方法の選択">
+      <button id="loginMethodPasswordTab" class="login-method-tab is-active" type="button" role="tab" aria-selected="true">パスワードでログイン</button>
+      <button id="loginMethodCodeTab" class="login-method-tab" type="button" role="tab" aria-selected="false">メールにコードを送ってログイン</button>
+    </div>
+    <input id="email" type="email" placeholder="メールアドレス" autocomplete="email">
+    <div id="passwordLoginBox">
+      <input id="password" type="password" placeholder="パスワード（6文字以上）" autocomplete="current-password">
+      <button id="loginBtn">ログイン</button>
+      <button id="registerBtn">新しく登録する</button>
+      <button id="forgotBtn" type="button">パスワードを忘れた方はこちら</button>
+      <section id="resetBox" hidden>
+        <h2>パスワードの再設定</h2>
+        <p>登録したメールアドレスを入力してください。再設定用のリンクをメールで送ります。</p>
+        <input id="resetEmail" type="email" placeholder="メールアドレス" autocomplete="email">
+        <button id="resetBtn" type="button">再設定メールを送る</button>
+      </section>
+    </div>
+    <div id="emailCodeLoginBox" hidden>
+      <p class="login-code-note">入力したメールアドレスに6桁の確認コードを送ります。コードは no-reply@yukimal.mydns.jp から送ります。コードの確認が終わりましたら、続けてパスワードを入力してログインしてください（二段階の確認です）。</p>
+      <button id="sendLoginCodeBtn" type="button">コードを送信</button>
+      <div id="loginCodeVerifyBox" hidden>
+        <input id="loginCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6桁の確認コード">
+        <button id="verifyLoginCodeBtn" type="button">コードを確認</button>
+      </div>
+      <p id="loginCodeMsg"></p>
+      <div id="loginCodePasswordBox" hidden>
+        <p class="login-code-note">コードの確認が完了しました。10分以内にパスワードを入力して「ログイン」を押してください。</p>
+        <input id="loginCodePassword" type="password" placeholder="パスワード" autocomplete="current-password">
+        <button id="loginCodeLoginBtn" type="button">ログイン</button>
+      </div>
+    </div>
   </div>
 
   <div id="loggedIn" hidden>
@@ -54,7 +74,7 @@
     <div id="verifyBox" hidden>
       <p id="verified"></p>
       <div id="emailCodeBox" hidden>
-        <p>6桁の確認コードでも確認できます。コードは support@yukimal.mydns.jp から送ります。</p>
+        <p>6桁の確認コードでも確認できます。コードは no-reply@yukimal.mydns.jp から送ります。</p>
         <button id="sendCodeBtn" type="button">確認コードを送信する</button>
         <input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6桁の確認コード">
         <button id="verifyCodeBtn" type="button">コードで確認する</button>

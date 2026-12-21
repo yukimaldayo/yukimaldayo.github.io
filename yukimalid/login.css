@@ -168,3 +168,13 @@ button.conversation-btn { text-align:left; height:auto; }
 
 /* メンション */
 .msg-mention { color:#1d9bf0; font-weight:bold; text-decoration:none; background:rgba(29,155,240,.12); border-radius:4px; padding:0 2px; }
+
+
+/* ---- ログイン方法の選択（パスワード／メールコード） ---- */
+.login-method-tabs { display:flex; gap:8px; margin:12px 0; }
+button.login-method-tab { flex:1; width:auto; margin:0; padding:10px 6px; font-size:15px;
+  border:2px solid var(--theme); border-radius:8px; background:#fff; color:var(--theme);
+  font-weight:bold; line-height:1.4; }
+button.login-method-tab.is-active { background:var(--theme); color:#fff; }
+.login-code-note { text-align:left; line-height:1.7; font-size:14px; }
+#loginCodeMsg { text-align:left; line-height:1.7; min-height:1.4em; }
