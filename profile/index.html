@@ -1,12 +1,78 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<title>プロフィール</title>
-<meta http-equiv="refresh" content="0; url=../yukimalid/profile.html">
-<script>location.replace('../yukimalid/profile.html' + location.search + location.hash);</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yukimal ID プロフィール</title>
+<link rel="icon" href="/file/media/image/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="../yukimalid/login.css">
 </head>
 <body>
-<p><a href="../yukimalid/profile.html">プロフィールへ移動</a></p>
+<div class="box profile-card" id="profileCard">
+  <h1>Yukimal ID</h1>
+
+  <p id="loading">読み込み中です。</p>
+
+  <div id="profileView" hidden>
+    <img id="icon" alt="アイコン" width="80" height="80" hidden>
+    <div id="initialIcon" hidden></div>
+    <h2 id="displayName"></h2>
+    <p id="username"></p>
+    <p id="badges"></p>
+    <p id="bio"></p>
+    <p id="profileMeta"></p>
+    <p id="privateNotice" hidden></p>
+    <ul id="profileLinks"></ul>
+    <button id="followBtn" type="button" hidden>フォローする</button>
+    <div class="profile-actions">
+      <button id="friendBtn" type="button" hidden>フレンド申請する</button>
+      <button id="dmBtn" type="button" hidden>DMを送る</button>
+    </div>
+    <div class="profile-actions">
+      <button id="blockBtn" type="button" hidden>ブロックする</button>
+      <button id="reportBtn" type="button" hidden>通報する</button>
+    </div>
+    <section id="reportBox" hidden>
+      <h3>このユーザーを通報する</h3>
+      <select id="reportCategory">
+        <option value="spam">スパム・荒らし</option>
+        <option value="harassment">嫌がらせ</option>
+        <option value="impersonation">なりすまし</option>
+        <option value="inappropriate">不適切な内容</option>
+        <option value="other">その他</option>
+      </select>
+      <textarea id="reportDetail" placeholder="詳細（任意・1000文字まで）" maxlength="1000" rows="4"></textarea>
+      <button id="reportSendBtn" type="button">通報を送信する</button>
+    </section>
+    <p id="followCounts"></p>
+    <div class="follow-count-btns">
+      <button id="followingListBtn" type="button">フォロー中一覧</button>
+      <button id="followersListBtn" type="button">フォロワー一覧</button>
+      <button id="friendsListBtn" type="button" hidden>フレンド一覧</button>
+    </div>
+    <section id="followListBox" hidden>
+      <h3 id="followListTitle"></h3>
+      <ul id="followList"></ul>
+      <p id="followListEmpty" hidden>まだいません。</p>
+    </section>
+    <section id="friendListBox" hidden>
+      <h3 id="friendListTitle">フレンド</h3>
+      <ul id="friendList"></ul>
+      <p id="friendListEmpty" hidden>フレンドはまだいません。</p>
+    </section>
+    <section id="achievementsBox">
+      <h3>実績</h3>
+      <ul id="achievementsList"></ul>
+      <p id="achievementsEmpty" hidden>まだ実績はありません</p>
+    </section>
+  </div>
+
+  <p id="msg"></p>
+  <p><a href="../yukimalid/">Yukimal IDに戻る（ユーザー検索はこちら）</a></p>
+  <p><a href="/">ホームに戻る</a></p>
+</div>
+
+<script type="module" src="profile.js"></script>
 </body>
 </html>
