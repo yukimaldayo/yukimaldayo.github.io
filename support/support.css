@@ -64,3 +64,6 @@ button.badge:focus-visible { outline: 2px solid #1d9bf0; outline-offset: 2px; }
   background:#dc2626; color:#fff; font-size:13px; font-weight:bold; }
 button.unread-ticket { font-weight:bold; border:2px solid #dc2626; }
 .report-item { text-align:left; border:1px solid #ddd; border-radius:8px; padding:10px 12px; margin:8px 0; line-height:1.7; overflow-wrap:anywhere; }
+
+/* メンション */
+.msg-mention { color:#1d9bf0; font-weight:bold; text-decoration:none; background:rgba(29,155,240,.12); border-radius:4px; padding:0 2px; }
