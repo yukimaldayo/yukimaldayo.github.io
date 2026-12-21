@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yukimal IDでログイン - アプリ登録</title>
+<link rel="stylesheet" href="oauth.css">
+</head>
+<body>
+<main>
+  <h1>Yukimal IDでログイン</h1>
+  <p>あなたのサイトやアプリに「Yukimal IDでログイン」ボタンを設置していただけます。ユーザーが許可すると、ユーザー名・表示名・アイコンを受け取れます。</p>
+
+  <section>
+    <h2>1. アプリを登録してください</h2>
+    <p id="authStatus">ログイン状態を確認しています…</p>
+    <p id="authLoginGuide" hidden>アプリ登録にはYukimal IDでのログインが必要です。<a href="/yukimalid/">Yukimal IDでログイン</a>してから、このページに戻ってください。</p>
+    <label for="appName">アプリ名</label>
+    <input type="text" id="appName" maxlength="50" placeholder="例: わたしのゲーム" disabled>
+    <label for="redirectUris">リダイレクトURI（1行に1つ、https必須・localhostのみhttp可）</label>
+    <textarea id="redirectUris" rows="3" placeholder="https://example.com/callback" disabled></textarea>
+    <button id="registerBtn" disabled>clientId / clientSecretを発行する</button>
+    <p class="msg" id="registerMsg"></p>
+    <div id="issuedBox" hidden>
+      <p>発行しました。clientSecretはこの画面でのみ表示されます。大切に保管してください。</p>
+      <p>clientId: <code id="issuedClientId"></code></p>
+      <p>clientSecret: <code id="issuedClientSecret"></code></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 登録済みアプリ</h2>
+    <div id="appList"><p>ログインすると、登録済みアプリが表示されます。</p></div>
+  </section>
+
+  <section>
+    <h2>3. 導入方法</h2>
+    <p>ログインボタンから、次の認可ページへユーザーを移動させてください。</p>
+    <pre>https://yukimaldayo.github.io/oauth/authorize/?client_id=あなたのclientId&amp;redirect_uri=登録したURI&amp;state=ランダムな文字列</pre>
+    <p>ユーザーが許可すると、<code>redirect_uri?code=コード&amp;state=送った値</code> へ戻ります。stateが一致することを必ず確認してください。</p>
+    <p>その後、あなたのサーバーからコードをプロフィールに交換してください（clientSecretはサーバー側でのみ使用し、ブラウザに置かないでください）。</p>
+    <pre>POST （Apps ScriptのウェブアプリURL）
+{
+  "action": "token",
+  "clientId": "あなたのclientId",
+  "clientSecret": "あなたのclientSecret",
+  "code": "受け取ったコード",
+  "redirectUri": "認可時に使ったURI"
+}</pre>
+    <p>成功すると <code>{ "ok": true, "profile": { "uid": "...", "username": "...", "displayName": "...", "icon": "..." } }</code> が返ります。コードは5分間・一度だけ有効です。</p>
+  </section>
+
+  <footer>
+    <a href="#" id="privacyLink">プライバシーポリシー</a> /
+    <a href="#" id="termsLink">利用規約</a>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button id="modalClose">閉じる</button>
+  </div>
+</div>
+
+<script type="module" src="register.js"></script>
+</body>
+</html>

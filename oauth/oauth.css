@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { font-family: sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.5rem; }
+section { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 16px 0; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 8px; font-size: 1rem; }
+button { padding: 10px 20px; border: 0; border-radius: 8px; background: #1e88e5; color: #fff; font-size: 1rem; cursor: pointer; margin-top: 12px; }
+button:disabled { background: #aaa; cursor: not-allowed; }
+button.deny { background: #eee; color: #333; }
+button.danger { background: #e53935; }
+code, pre { background: #f0f0f0; border-radius: 6px; }
+code { padding: 2px 6px; word-break: break-all; }
+pre { padding: 12px; overflow-x: auto; }
+.msg { margin-top: 12px; }
+.msg.error { color: #c62828; }
+.app-item { border-top: 1px solid #eee; padding: 12px 0; }
+.profile-row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.profile-row img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #eee; }
+footer { text-align: center; color: #666; font-size: 0.9rem; }
+footer a { color: #1e88e5; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+.modal { background: #fff; border-radius: 12px; padding: 24px; max-width: 560px; max-height: 80vh; overflow-y: auto; margin: 16px; }
+[hidden] { display: none !important; }
