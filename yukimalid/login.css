@@ -110,3 +110,27 @@ section h3 { text-align: center; }
 .profile-actions button { flex:1; }
 select { display:block; width:100%; box-sizing:border-box; margin:8px 0; padding:10px; font-size:16px; }
 .online-dot { color:#16a34a; font-weight:bold; }
+
+/* ---- 2026-12-21 フレンド / DM ---- */
+.dm-box { max-width: 560px; }
+#conversationList, #friendsList, #friendRequestsList, #friendOutgoingList { list-style:none; padding:0; text-align:left; }
+.conversation-item { margin:6px 0; }
+button.conversation-btn { text-align:left; height:auto; }
+.conversation-unread { font-weight:bold; color:#dc2626; }
+.conversation-preview { display:block; font-size:13px; color:#666; overflow-wrap:anywhere; }
+#messages { max-height:60vh; overflow-y:auto; border:1px solid #ddd; border-radius:8px; padding:10px; text-align:left; margin:10px 0; }
+.dm-message { margin:10px 0; }
+.dm-message.mine { text-align:right; }
+.dm-head { font-size:13px; color:#555; display:flex; gap:8px; flex-wrap:wrap; }
+.dm-message.mine .dm-head { justify-content:flex-end; }
+.dm-username { color:#1d9bf0; text-decoration:none; }
+.dm-date { color:#999; }
+.dm-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; }
+.msg-media img, .msg-media video { max-width:100%; max-height:320px; border-radius:8px; display:block; margin:6px 0; }
+.dm-message.mine .msg-media img, .dm-message.mine .msg-media video { margin-left:auto; }
+.msg-media audio { width:100%; margin:6px 0; }
+.friend-item { display:flex; align-items:center; gap:10px; padding:6px 0; flex-wrap:wrap; }
+.friend-item img { border-radius:50%; object-fit:cover; }
+.friend-item button, .friend-item a.dm-link { width:auto; margin:0; min-height:40px; padding:6px 14px; }
+.profile-actions { flex-wrap:wrap; }
+#chatMembers { font-size:13px; color:#555; text-align:left; overflow-wrap:anywhere; }

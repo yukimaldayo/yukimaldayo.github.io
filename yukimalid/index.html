@@ -54,6 +54,7 @@
       <p id="notificationsEmpty" hidden>通知はまだありません。</p>
       <button id="markAllReadBtn" type="button">すべて既読にする</button>
       <p><a href="../support/">サポートを開く</a> <span id="supportUnreadBadge" class="unread-badge" hidden></span></p>
+      <p><a href="dm.html">DMを開く</a> <span id="dmUnreadBadge" class="unread-badge" hidden></span></p>
     </section>
 
     <section id="usernameSetup" hidden>
@@ -89,7 +90,43 @@
       </label>
       <img id="backgroundPreview" alt="背景画像のプレビュー" hidden>
       <button id="backgroundRemoveBtn" type="button" hidden>背景画像を削除する</button>
+      <h3>プライバシー設定</h3>
+      <label>DMを受け付ける範囲
+        <select id="dmFrom">
+          <option value="everyone">全員</option>
+          <option value="friends">フレンドのみ</option>
+          <option value="following">自分がフォローしている人のみ</option>
+          <option value="none">受け付けない</option>
+        </select>
+      </label>
+      <label>フレンド申請を受け付ける範囲
+        <select id="friendRequestsFrom">
+          <option value="everyone">全員</option>
+          <option value="followers">フォロワーのみ</option>
+          <option value="none">受け付けない</option>
+        </select>
+      </label>
+      <label>グループDMへの招待を受け付ける範囲
+        <select id="groupInviteFrom">
+          <option value="everyone">全員</option>
+          <option value="friends">フレンドのみ</option>
+          <option value="none">受け付けない</option>
+        </select>
+      </label>
       <button id="profileBtn">プロフィールを保存する</button>
+    </section>
+
+    <section id="friendsBox">
+      <h2>フレンド</h2>
+      <h3>届いている申請</h3>
+      <ul id="friendRequestsList"></ul>
+      <p id="friendRequestsEmpty" hidden>届いている申請はありません。</p>
+      <h3>申請中</h3>
+      <ul id="friendOutgoingList"></ul>
+      <p id="friendOutgoingEmpty" hidden>申請中のユーザーはいません。</p>
+      <h3>フレンド一覧</h3>
+      <ul id="friendsList"></ul>
+      <p id="friendsEmpty" hidden>フレンドはまだいません。プロフィールページから申請できます。</p>
     </section>
 
     <section id="blocksBox">
