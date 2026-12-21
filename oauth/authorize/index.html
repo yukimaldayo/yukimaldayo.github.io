@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yukimal IDでログイン - 許可の確認</title>
+<link rel="stylesheet" href="../oauth.css">
+</head>
+<body>
+<main>
+  <section>
+    <h1>Yukimal IDでログイン</h1>
+    <p id="statusMsg">確認しています…</p>
+    <div id="consentBox" hidden>
+      <p><strong id="appNameText"></strong> が、あなたのYukimal IDへのアクセスを求めています。</p>
+      <div class="profile-row">
+        <img id="profileIcon" alt="">
+        <div>
+          <div id="profileDisplayName"></div>
+          <div id="profileUsername"></div>
+        </div>
+      </div>
+      <p>許可すると、次の情報がアプリに渡されます。</p>
+      <ul>
+        <li>ユーザー名</li>
+        <li>表示名</li>
+        <li>アイコン</li>
+      </ul>
+      <p>メールアドレスやパスワードが渡されることはありません。</p>
+      <button id="allowBtn">許可する</button>
+      <button id="denyBtn" class="deny">キャンセル</button>
+    </div>
+    <p id="loginGuide" hidden>ログインが必要です。<a href="/yukimalid/">Yukimal IDでログイン</a>してから、もう一度お試しください。</p>
+    <p class="msg error" id="errorMsg"></p>
+  </section>
+  <footer>
+    <a href="#" id="privacyLink">プライバシーポリシー</a> /
+    <a href="#" id="termsLink">利用規約</a>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button id="modalClose">閉じる</button>
+  </div>
+</div>
+
+<script type="module" src="authorize.js"></script>
+</body>
+</html>
