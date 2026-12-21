@@ -30,6 +30,7 @@ textarea { resize: vertical; font: inherit; }
 .badge-early { background: #db2777; }
 .badge-supporter { background: #65a30d; }
 .badge-assistant { background: #6366f1; }
+.badge-bot { background: #374151; }
 
 button { min-height: 44px; }
 .confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5);
