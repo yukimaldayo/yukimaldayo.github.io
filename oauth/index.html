@@ -39,7 +39,7 @@
     <pre>https://yukimaldayo.github.io/oauth/authorize/?client_id=あなたのclientId&amp;redirect_uri=登録したURI&amp;state=ランダムな文字列</pre>
     <p>ユーザーが許可すると、<code>redirect_uri?code=コード&amp;state=送った値</code> へ戻ります。stateが一致することを必ず確認してください。</p>
     <p>その後、あなたのサーバーからコードをプロフィールに交換してください（clientSecretはサーバー側でのみ使用し、ブラウザに置かないでください）。</p>
-    <pre>POST （Apps ScriptのウェブアプリURL）
+    <pre>POST https://script.google.com/macros/s/AKfycbzi0iMS9AeAIZrtpdTVxwtr6WhZ9woJKVZH_5IEZOGenFH78S1TLgs17j00-GHpqHvNvw/exec
 {
   "action": "token",
   "clientId": "あなたのclientId",
