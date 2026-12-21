@@ -14,9 +14,14 @@
 
   <section>
     <h2>1. サイトを登録してください</h2>
-    <label>サイト名 <input id="regName" type="text" placeholder="例: わたしのサイト"></label>
-    <label>オリジン（任意・1行に1つ） <textarea id="regOrigins" rows="2" placeholder="https://example.com"></textarea></label>
-    <button id="regBtn" type="button">サイトキーとシークレットキーを発行してください</button>
+    <p>サイト登録にはYukimal IDでのログインが必要です。登録されたサイトには、所有者としてあなたのアカウントが記録されます。
+       なお、登録済みサイトのウィジェットをご利用になる訪問者の方にログインは必要ございません。</p>
+    <p id="authStatus">ログイン状態を確認しております…</p>
+    <p id="authLoginGuide" hidden>まだログインされていません。
+       <a href="/yukimalid/">Yukimal IDでログインしてください</a>。ログイン後、このページに戻っていただくと登録できます。</p>
+    <label>サイト名 <input id="regName" type="text" placeholder="例: わたしのサイト" disabled></label>
+    <label>オリジン（任意・1行に1つ） <textarea id="regOrigins" rows="2" placeholder="https://example.com" disabled></textarea></label>
+    <button id="regBtn" type="button" disabled>サイトキーとシークレットキーを発行してください</button>
     <div id="regResult" class="result" hidden>
       <p><b>サイトキー</b>（公開していただいて大丈夫です）: <code id="siteKeyOut"></code></p>
       <p><b>シークレットキー</b>（サーバーだけに置いてください・一度しか表示されません）: <code id="secretKeyOut"></code></p>
@@ -67,11 +72,12 @@
   window.YUKICAPTCHA_API_URL = "https://script.google.com/macros/s/AKfycbw3XnSYoVASRzbfRzT9hoysty7OxyJnuF4d32eweDT-1G9mQZxlV51FpXekmzt20eumtw/exec";
 </script>
 <script src="yukicaptcha.js"></script>
+<script type="module" src="auth.js"></script>
 <script src="demo.js"></script>
 <script>
 (function () {
   var texts = {
-    privacy: { title: "プライバシーポリシー", body: "<p>YukiCAPTCHAは、bot対策のためにチャレンジの回答、トークンの発行・検証結果、アクセス時刻、レート制限のための集計情報を処理いたします。</p><p>パスワードや個人を特定する情報は収集いたしません。収集した情報は、不正利用の防止とサービスの安定運用のためにのみ利用し、第三者に販売いたしません。</p>" },
+    privacy: { title: "プライバシーポリシー", body: "<p>YukiCAPTCHAは、bot対策のためにチャレンジの回答、トークンの発行・検証結果、アクセス時刻、レート制限のための集計情報を処理いたします。サイト登録の際は、所有者の確認のためYukimal IDのアカウントIDをサイト情報と一緒に保存いたします。</p><p>パスワードや個人を特定する情報は収集いたしません。収集した情報は、不正利用の防止とサービスの安定運用のためにのみ利用し、第三者に販売いたしません。</p>" },
     terms: { title: "利用規約", body: "<p>YukiCAPTCHAは、サイト運営者がbot対策としてご利用いただくためのサービスです。利用者は、不正アクセスやサービスの妨害、検証の回避を目的とした利用をしてはいけません。</p><p>本サービスは現状有姿で提供され、完全なbot防止を保証いたしません。ご利用によって生じた損害について、運営者は責任を負いません。</p><p>規約は予告なく変更される場合がございます。</p>" }
   };
   function open(key) {
