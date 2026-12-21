@@ -274,7 +274,7 @@ function renderDetail() {
   box.appendChild(el("h3", "ロール"));
   const roleRow = el("div", null, "row");
   const currentRole = (target.user && target.user.role) || "user";
-  ["user", "moderator", "admin"].forEach((role) => {
+  ["user", "bot", "moderator", "admin"].forEach((role) => {
     const btn = el("button", role + (role === currentRole ? "（現在）" : ""));
     if (role === currentRole) btn.disabled = true;
     btn.onclick = async () => {
