@@ -86,6 +86,30 @@
       <input id="displayName" type="text" placeholder="表示名" maxlength="40">
       <textarea id="bio" placeholder="自己紹介（300文字まで）" maxlength="300" rows="4"></textarea>
       <label class="check"><input id="isDeveloper" type="checkbox"> 開発者アカウントにする</label>
+      <label class="check"><input id="isBot" type="checkbox"> Botにする（プログラムから操作できるBotアカウント）</label>
+      <div id="botSettings" hidden>
+        <label>Botの言語
+          <select id="botLanguage">
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="csharp">C#</option>
+            <option value="java">Java</option>
+            <option value="go">Go</option>
+            <option value="other">その他</option>
+          </select>
+        </label>
+        <p>「Botにする」と言語は、下の「プロフィールを保存する」で保存されます。</p>
+        <p id="botTokenStatus">Botトークン: 確認中…</p>
+        <button id="botTokenIssueBtn" type="button">Botトークンを発行する</button>
+        <button id="botTokenDisableBtn" type="button" hidden>Botトークンを無効化する</button>
+        <div id="botTokenBox" hidden>
+          <p><strong>このトークンは今だけ表示されます。</strong>再表示はできません。なくしたら再発行してください（古いトークンは使えなくなります）。誰にも見せないでください。</p>
+          <input id="botTokenValue" type="text" readonly autocomplete="off">
+          <button id="botTokenCopyBtn" type="button">トークンをコピーする</button>
+        </div>
+        <h3>Bot API サンプルコード</h3>
+        <pre id="botSample"></pre>
+      </div>
       <label class="check"><input id="isPrivate" type="checkbox"> 非公開アカウントにする（本人と管理者以外にプロフィール詳細を見せません）</label>
       <label class="check"><input id="showOnline" type="checkbox" checked> オンライン状態・最終ログインを表示する</label>
       <h3>リンク集（https:// のURLのみ）</h3>

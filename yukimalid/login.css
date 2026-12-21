@@ -161,3 +161,7 @@ button.conversation-btn { text-align:left; height:auto; }
 #codeGateBox { border:2px solid #dc2626; background:#fff5f5; border-radius:8px; padding:12px; text-align:left; }
 #codeGateReason { font-weight:bold; line-height:1.7; }
 #loggedIn.gated #mainNav, #loggedIn.gated #accountMain { display:none; }
+
+.badge-bot { background: #374151; }
+#botSample { text-align: left; white-space: pre-wrap; word-break: break-all; background: rgba(0,0,0,.06); padding: .6em; border-radius: .5em; font-size: .85em; }
+#botTokenValue { width: 100%; }
