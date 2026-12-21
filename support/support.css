@@ -7,6 +7,7 @@ input, textarea { display: block; width: 100%; box-sizing: border-box; margin: 8
 button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 16px; cursor: pointer; }
 textarea { resize: vertical; font: inherit; }
 .msg-head { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.msg-time { color: #888; font-size: 0.85em; }
 .msg-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #888; color: #fff; font-size: 13px; font-weight: bold; }
 .msg-icon-img { border-radius: 50%; vertical-align: middle; object-fit: cover; }
 .msg-name-link { color: inherit; text-decoration: none; }
