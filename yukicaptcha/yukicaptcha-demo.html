@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>YukiCAPTCHA Demo</title>
+<style>
+  :root{
+    --bg:#eef2f7; --panel:#ffffff; --ink:#17202b; --sub:#5b6b7d;
+    --line:#d7e0ea; --accent:#1a73e8; --accent-dark:#1557b0;
+    --ok:#188038; --ng:#d93025; --tile:#f4f7fb;
+    --shadow:0 18px 50px rgba(23,42,70,.16), 0 2px 8px rgba(23,42,70,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f141b; --panel:#1a222d; --ink:#e8eef5; --sub:#9fb0c1;
+      --line:#2c3947; --accent:#4c9aff; --accent-dark:#2f7de1;
+      --ok:#4cc38a; --ng:#ff7a72; --tile:#222d3a;
+      --shadow:0 18px 50px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:28px 16px calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    gap:18px;
+  }
+  .card{width:min(440px,100%)}
+  h1{font-size:15px; font-weight:700; letter-spacing:.04em; margin:0 0 4px}
+  .lead{color:var(--sub); font-size:13px; line-height:1.7; margin:0 0 18px}
+
+  /* チェックボックス行（reCAPTCHA風ウィジェット） */
+  .widget{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    box-shadow:0 1px 4px rgba(23,42,70,.08);
+    display:flex; align-items:center; gap:14px; padding:14px 16px; min-height:76px;
+  }
+  .checkbox{
+    width:28px; height:28px; flex:0 0 auto; border:2px solid var(--sub);
+    border-radius:3px; background:transparent; cursor:pointer; padding:0;
+    display:grid; place-items:center; transition:border-color .15s;
+  }
+  .checkbox:hover{border-color:var(--ink)}
+  .checkbox:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .checkbox .spinner{
+    width:20px;height:20px;border-radius:50%;display:none;
+    border:3px solid var(--line); border-top-color:var(--accent);
+    animation:spin .7s linear infinite;
+  }
+  .checkbox.loading{border-color:transparent; cursor:wait}
+  .checkbox.loading .spinner{display:block}
+  .checkbox.done{border-color:transparent; cursor:default}
+  .checkbox .check{display:none}
+  .checkbox.done .check{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .widget-label{font-size:15px; flex:1}
+  .brand{text-align:center; color:var(--sub); line-height:1.25}
+  .brand .logo{width:34px;height:34px;display:block;margin:0 auto;border-radius:6px;object-fit:cover}
+  .brand a{color:var(--sub);text-decoration:none}
+  .brand a:hover{text-decoration:underline}
+  .tile img{width:88%;height:88%;object-fit:cover;border-radius:4px;transition:transform .15s}
+  .tile .emoji{font-size:52px;line-height:1}
+  .tile.selected img,.tile.selected .emoji{transform:scale(.78)}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:var(--panel);color:var(--ink);max-width:560px;width:100%;max-height:85vh;overflow:auto;border-radius:10px;padding:22px;line-height:1.8;font-size:14px}
+  .modal-box h2{margin:0 0 12px;font-size:18px}
+  .backend{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:13px;line-height:1.8}
+  .backend h2{font-size:15px;margin:0 0 8px}
+  .backend ol{margin:0;padding-left:1.4em}
+  .brand .name{font-size:11px; font-weight:700; letter-spacing:.02em}
+  .brand .links{font-size:9px}
+
+  /* チャレンジパネル */
+  .challenge{
+    margin-top:14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; box-shadow:var(--shadow); overflow:hidden;
+    display:none;
+  }
+  .challenge.open{display:block; animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .challenge.shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .challenge-head{background:var(--accent); color:#fff; padding:16px 18px}
+  .challenge-head .small{font-size:13px; opacity:.92}
+  .challenge-head .big{font-size:21px; font-weight:800; line-height:1.35; margin:2px 0}
+  .challenge-head .hint{font-size:12px; opacity:.92}
+  .challenge-body{padding:14px}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:5px}
+  .tile{
+    position:relative; aspect-ratio:1; border:none; border-radius:4px; cursor:pointer;
+    background:var(--tile); padding:0; display:grid; place-items:center; overflow:hidden;
+    min-height:44px;
+  }
+  .tile svg{width:72%; height:72%; transition:transform .15s}
+  .tile:hover svg{transform:scale(1.06)}
+  .tile:focus-visible{outline:3px solid var(--accent); outline-offset:-3px}
+  .tile.selected svg{transform:scale(.78)}
+  .tile .badge{
+    position:absolute; top:5px; left:5px; width:24px; height:24px; border-radius:50%;
+    background:var(--accent); color:#fff; display:none; place-items:center;
+    font-size:14px; font-weight:800; box-shadow:0 1px 4px rgba(0,0,0,.3);
+  }
+  .tile.selected .badge{display:grid}
+
+  .text-challenge{display:flex; flex-direction:column; gap:12px}
+  .captcha-img{
+    background:#fdfdf8; border:1px solid var(--line); border-radius:6px;
+    display:grid; place-items:center; padding:8px 4px;
+  }
+  .captcha-img svg{width:min(320px,100%); height:auto; display:block}
+  .text-input{
+    width:100%; font-size:20px; letter-spacing:.35em; text-align:center;
+    padding:12px 10px; border:1.5px solid var(--line); border-radius:6px;
+    background:var(--panel); color:var(--ink); text-transform:uppercase;
+    font-family:ui-monospace,Menlo,Consolas,monospace; min-height:52px;
+  }
+  .text-input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+
+  .big-question{font-size:34px;font-weight:800;text-align:center;padding:22px 8px;letter-spacing:.06em}
+  .count-stage{position:relative;height:220px;background:var(--tile);border-radius:6px;overflow:hidden}
+  .count-stage svg{position:absolute;width:44px;height:44px}
+  .tile .num{font-size:34px;font-weight:800}
+  .tile.done{opacity:.35;cursor:default}
+  .tile.color-tile{border:2px solid var(--line)}
+  .challenge-foot{
+    display:flex; align-items:center; gap:8px; padding:12px 14px;
+    border-top:1px solid var(--line);
+  }
+  .icon-btn{
+    width:40px; height:40px; border:none; border-radius:50%; background:transparent;
+    color:var(--sub); cursor:pointer; display:grid; place-items:center; padding:0;
+  }
+  .icon-btn:hover{background:var(--tile); color:var(--ink)}
+  .icon-btn:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+  .foot-spacer{flex:1}
+  .verify-btn{
+    background:var(--accent); color:#fff; border:none; border-radius:4px;
+    font-size:14px; font-weight:700; padding:11px 26px; cursor:pointer; min-height:44px;
+  }
+  .verify-btn:hover{background:var(--accent-dark)}
+  .verify-btn:disabled{opacity:.45; cursor:not-allowed}
+  .verify-btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+  .msg{display:none; font-size:13px; line-height:1.6; padding:0 14px 12px; font-weight:600}
+  .msg.show{display:block}
+  .msg.ng{color:var(--ng)}
+
+  .success{
+    display:none; margin-top:14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; box-shadow:var(--shadow); padding:28px 20px; text-align:center;
+  }
+  .success.open{display:block; animation:pop .25s ease-out}
+  .success .big-check{
+    width:64px;height:64px;margin:0 auto 12px;border-radius:50%;
+    background:color-mix(in srgb, var(--ok) 14%, transparent);
+    display:grid; place-items:center; color:var(--ok); font-size:34px; font-weight:800;
+  }
+  .success h2{margin:0 0 6px; font-size:20px}
+  .success p{margin:0 0 16px; color:var(--sub); font-size:13px; line-height:1.7}
+  .ghost-btn{
+    background:transparent; color:var(--accent); border:1.5px solid var(--accent);
+    border-radius:4px; font-size:14px; font-weight:700; padding:10px 22px;
+    cursor:pointer; min-height:44px;
+  }
+  .ghost-btn:hover{background:color-mix(in srgb, var(--accent) 10%, transparent)}
+
+  .note{
+    width:min(440px,100%); color:var(--sub); font-size:12px; line-height:1.8;
+    border:1px dashed var(--line); border-radius:8px; padding:12px 14px; background:var(--panel);
+  }
+  .note strong{color:var(--ink)}
+  .dl-row{width:min(440px,100%); display:flex; justify-content:flex-end}
+  .dl-btn{
+    background:transparent; border:none; color:var(--accent); font-size:13px;
+    font-weight:700; cursor:pointer; padding:10px 6px; min-height:40px;
+  }
+  .dl-btn:hover{text-decoration:underline}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>YukiCAPTCHA デモ</h1>
+  <p class="lead">チェックボックスを押してください。歪み文字・計算・図形の数当て・色当て・順番タップのどれかがランダムに出ます。</p>
+
+  <div class="widget">
+    <button class="checkbox" id="checkbox" type="button" aria-label="私はロボットではありません">
+      <span class="spinner" aria-hidden="true"></span>
+      <svg class="check" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 12.5 L9.5 18 L20 6" fill="none" stroke="#188038" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <span class="widget-label" id="widgetLabel">私はロボットではありません</span>
+    <span class="brand" >
+      <img class="logo" src="https://yukimaldayo.github.io/file/media/image/yukimal.png" alt="Yukimalのアイコン">
+      <span class="name">YukiCAPTCHA</span><br>
+      <span class="links"><a href="#" id="privacyLink">プライバシー</a> - <a href="#" id="termsLink">利用規約</a></span>
+    </span>
+  </div>
+
+  <section class="challenge" id="challenge" aria-live="polite">
+    <div class="challenge-head">
+      <div class="small" id="headSmall"></div>
+      <div class="big" id="headBig"></div>
+      <div class="hint" id="headHint"></div>
+    </div>
+    <div class="challenge-body" id="challengeBody"></div>
+    <p class="msg ng" id="msg"></p>
+    <div class="challenge-foot">
+      <button class="icon-btn" id="refreshBtn" type="button" title="別の問題にする" aria-label="別の問題にする">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+        </svg>
+      </button>
+      <div class="foot-spacer"></div>
+      <button class="verify-btn" id="verifyBtn" type="button">確認</button>
+    </div>
+  </section>
+
+  <section class="success" id="success">
+    <div class="big-check" aria-hidden="true">✓</div>
+    <h2>認証成功</h2>
+    <p id="successDetail">人間であることが確認できました（たぶん）。</p>
+    <button class="ghost-btn" id="againBtn" type="button">もう一度やる</button>
+  </section>
+</div>
+
+
+<section class="backend">
+  <h2>バックエンドはどうなってるの？</h2>
+  <ol>
+    <li>サイトに YukiCAPTCHA のウィジェット（scriptタグ＋div）を埋め込む。</li>
+    <li>ユーザーがチャレンジを解くと、ブラウザが Apps Script のバックエンドに答えを送る。</li>
+    <li>Apps Script が答えを照合し、正しければ一度きりのトークン（期限2分）を発行する。</li>
+    <li>サイト側サーバーが、シークレットキー＋トークンを Apps Script の verify API に送って検証する。</li>
+    <li>検証OKならログインや投稿を許可する。トークンは成否にかかわらず消費される。</li>
+  </ol>
+  <p>このデモページ自体はサーバーなしのクライアント完結版なので、答えはソースを見れば分かります。本番では上の流れでサーバー検証が必須です。</p>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <p style="text-align:right"><button class="ghost-btn" id="modalClose" type="button">閉じる</button></p>
+  </div>
+</div>
+
+<div class="note">
+  <strong>注記：</strong>これはデモ用で、判定はすべてこのページ内（クライアント側）で完結しています。
+  そのため答えはソースを見れば分かってしまい、bot対策にはなりません。
+  本番で使う場合は、<strong>答えの生成と照合をサーバー側で行う検証が必須</strong>です。
+</div>
+
+<div class="dl-row">
+  <button class="dl-btn" id="downloadBtn" type="button">⬇ このHTMLをダウンロード（1ファイル完結）</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var checkbox = document.getElementById("checkbox");
+  var widgetLabel = document.getElementById("widgetLabel");
+  var challenge = document.getElementById("challenge");
+  var headSmall = document.getElementById("headSmall");
+  var headBig = document.getElementById("headBig");
+  var headHint = document.getElementById("headHint");
+  var body = document.getElementById("challengeBody");
+  var msg = document.getElementById("msg");
+  var verifyBtn = document.getElementById("verifyBtn");
+  var refreshBtn = document.getElementById("refreshBtn");
+  var success = document.getElementById("success");
+  var successDetail = document.getElementById("successDetail");
+  var againBtn = document.getElementById("againBtn");
+
+  var state = null;      // 現在の問題
+  var attempts = 0;      // 失敗回数
+  var solved = false;
+
+  function rand(n){ return Math.floor(Math.random() * n); }
+  function pick(arr){ return arr[rand(arr.length)]; }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = rand(i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- 色・図形（数当て/色当て用） ---------- */
+  var COLORS = [
+    { name:"赤い",   hex:"#e53935" },
+    { name:"青い",   hex:"#1e88e5" },
+    { name:"緑の",   hex:"#43a047" },
+    { name:"黄色い", hex:"#f9a825" },
+    { name:"紫の",   hex:"#8e24aa" },
+    { name:"オレンジの", hex:"#fb8c00" }
+  ];
+  var SHAPES = [
+    { name:"丸",   svg:function(c){ return '<circle cx="50" cy="50" r="34" fill="'+c+'"/>'; } },
+    { name:"四角", svg:function(c){ return '<rect x="18" y="18" width="64" height="64" rx="4" fill="'+c+'"/>'; } },
+    { name:"三角", svg:function(c){ return '<polygon points="50,14 86,82 14,82" fill="'+c+'"/>'; } },
+    { name:"星",   svg:function(c){
+        var pts = [];
+        for (var i = 0; i < 10; i++){
+          var r = (i % 2 === 0) ? 38 : 16;
+          var a = Math.PI / 5 * i - Math.PI / 2;
+          pts.push((50 + r * Math.cos(a)).toFixed(1) + "," + (52 + r * Math.sin(a)).toFixed(1));
+        }
+        return '<polygon points="' + pts.join(" ") + '" fill="' + c + '"/>';
+      } },
+    { name:"ハート", svg:function(c){
+        return '<path d="M50 84 C20 60 14 42 14 30 C14 17 24 10 35 10 C43 10 48 15 50 20 C52 15 57 10 65 10 C76 10 86 17 86 30 C86 42 80 60 50 84 Z" fill="'+c+'"/>';
+      } },
+    { name:"ひし形", svg:function(c){ return '<polygon points="50,10 88,50 50,90 12,50" fill="'+c+'"/>'; } }
+  ];
+
+  /* ---------- 歪み文字チャレンジ ---------- */
+  var CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // 紛らわしい I,L,O,0,1 を除外
+  var INKS = ["#263238","#1a237e","#4a148c","#004d40","#b71c1c","#3e2723"];
+
+  function makeTextChallenge(){
+    var len = 5 + rand(2); // 5〜6文字
+    var answer = "";
+    for (var i = 0; i < len; i++) answer += CHARS[rand(CHARS.length)];
+
+    headSmall.textContent = "画像の文字を入力してください";
+    headBig.textContent = "歪んだ文字を読んでください";
+    headHint.textContent = "大文字・小文字は区別しません";
+
+    var W = 320, H = 110;
+    var parts = [];
+    // 背景ノイズ（点）
+    for (var d = 0; d < 90; d++){
+      parts.push('<circle cx="' + rand(W) + '" cy="' + rand(H) + '" r="' + (Math.random()*1.8+0.5).toFixed(1) +
+                 '" fill="' + pick(INKS) + '" opacity="' + (Math.random()*0.35+0.1).toFixed(2) + '"/>');
+    }
+    // 文字
+    var slot = W / (len + 0.6);
+    for (var k = 0; k < len; k++){
+      var x = slot * (k + 0.8);
+      var y = H / 2 + 16 + (rand(17) - 8);
+      var rot = rand(51) - 25;
+      var size = 44 + rand(14);
+      var skew = rand(31) - 15;
+      parts.push(
+        '<text x="' + x.toFixed(0) + '" y="' + y + '" font-size="' + size + '"' +
+        ' font-family="Georgia, \'Times New Roman\', serif" font-weight="bold"' +
+        ' fill="' + pick(INKS) + '" text-anchor="middle"' +
+        ' transform="rotate(' + rot + ' ' + x.toFixed(0) + ' ' + y + ') skewX(' + skew + ')">' +
+        answer[k] + "</text>"
+      );
+    }
+    // ノイズ線（文字の上から）
+    for (var l = 0; l < 4; l++){
+      var y1 = rand(H), y2 = rand(H);
+      var cx = W / 2 + (rand(121) - 60), cy = rand(H);
+      parts.push('<path d="M0 ' + y1 + ' Q ' + cx + ' ' + cy + ' ' + W + ' ' + y2 + '"' +
+                 ' fill="none" stroke="' + pick(INKS) + '" stroke-width="' + (Math.random()*1.6+0.8).toFixed(1) +
+                 '" opacity="0.55"/>');
+    }
+
+    body.innerHTML =
+      '<div class="text-challenge">' +
+        '<div class="captcha-img"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="歪んだ文字の画像">' +
+          parts.join("") +
+        "</svg></div>" +
+        '<input class="text-input" id="textInput" type="text" autocomplete="off" autocapitalize="characters" ' +
+               'spellcheck="false" maxlength="8" placeholder="?????" aria-label="画像の文字">' +
+      "</div>";
+
+    var input = document.getElementById("textInput");
+    verifyBtn.disabled = true;
+    input.addEventListener("input", function(){
+      verifyBtn.disabled = input.value.trim().length === 0;
+    });
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter" && !verifyBtn.disabled) verify();
+    });
+    setTimeout(function(){ input.focus(); }, 60);
+
+    state = {
+      type: "text",
+      check: function(){
+        return input.value.trim().toUpperCase() === answer;
+      }
+    };
+  }
+
+  /* ---------- 計算問題 ---------- */
+  function makeMathChallenge(){
+    var a = 3 + rand(18), b = 2 + rand(15), minus = Math.random() < 0.5;
+    if (minus && b > a){ var t=a; a=b; b=t; }
+    var answer = minus ? a - b : a + b;
+    headSmall.textContent = "計算問題に答えてください";
+    headBig.textContent = a + (minus ? " − " : " ＋ ") + b + " ＝ ?";
+    headHint.textContent = "答えを数字で入力してください";
+    body.innerHTML = '<div class="text-challenge"><div class="big-question">' +
+      a + (minus ? " − " : " ＋ ") + b + ' ＝ ?</div>' +
+      '<input class="text-input" id="mathInput" type="number" inputmode="numeric" autocomplete="off" aria-label="計算の答え" placeholder="?"></div>';
+    var input = document.getElementById("mathInput");
+    verifyBtn.disabled = true;
+    input.addEventListener("input", function(){ verifyBtn.disabled = input.value.trim() === ""; });
+    input.addEventListener("keydown", function(e){ if (e.key === "Enter" && !verifyBtn.disabled) verify(); });
+    setTimeout(function(){ input.focus(); }, 60);
+    state = { type:"math", check:function(){ return Number(input.value) === answer; } };
+  }
+
+  /* ---------- 図形の数当て ---------- */
+  function makeCountChallenge(){
+    var shape = pick(SHAPES);
+    var count = 3 + rand(7); // 3〜9個
+    var decoys = 2 + rand(5);
+    headSmall.textContent = "図形の数を数えてください";
+    headBig.textContent = shape.name + "は何個ありますか？";
+    headHint.textContent = "数えた個数を数字で入力してください";
+    var stage = document.createElement("div");
+    stage.className = "count-stage";
+    var items = [];
+    var i;
+    for (i = 0; i < count; i++) items.push({ s:shape, c:pick(COLORS) });
+    for (i = 0; i < decoys; i++){
+      var other = pick(SHAPES);
+      if (other.name === shape.name) other = SHAPES[(SHAPES.indexOf(shape)+1)%SHAPES.length];
+      items.push({ s:other, c:pick(COLORS) });
+    }
+    shuffle(items).forEach(function(it){
+      var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 100 100");
+      svg.style.left = (4 + rand(86)) + "%";
+      svg.style.top = (4 + rand(76)) + "%";
+      svg.innerHTML = it.s.svg(it.c.hex);
+      stage.appendChild(svg);
+    });
+    body.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "text-challenge";
+    wrap.appendChild(stage);
+    var input = document.createElement("input");
+    input.className = "text-input"; input.type = "number"; input.inputMode = "numeric";
+    input.setAttribute("aria-label","図形の個数"); input.placeholder = "?";
+    wrap.appendChild(input);
+    body.appendChild(wrap);
+    verifyBtn.disabled = true;
+    input.addEventListener("input", function(){ verifyBtn.disabled = input.value.trim() === ""; });
+    input.addEventListener("keydown", function(e){ if (e.key === "Enter" && !verifyBtn.disabled) verify(); });
+    state = { type:"count", check:function(){ return Number(input.value) === count; } };
+  }
+
+  /* ---------- 色当て ---------- */
+  function makeColorChallenge(){
+    var target = pick(COLORS);
+    var correctCount = 2 + rand(3);
+    var tiles = [];
+    var i;
+    for (i = 0; i < correctCount; i++) tiles.push({ color:target, correct:true });
+    while (tiles.length < 9){
+      var c = pick(COLORS);
+      if (c.name !== target.name) tiles.push({ color:c, correct:false });
+    }
+    tiles = shuffle(tiles);
+    headSmall.textContent = "指定された色をすべて選択してください";
+    headBig.textContent = target.name.replace(/い$|の$/,"") + "色のタイル";
+    headHint.textContent = "該当するタイルをすべて選んで「確認」を押してください";
+    var grid = document.createElement("div"); grid.className = "grid";
+    var selected = {};
+    tiles.forEach(function(tile, idx){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "tile color-tile";
+      btn.style.background = tile.color.hex;
+      btn.setAttribute("aria-label", tile.color.name + "タイル");
+      btn.setAttribute("aria-pressed","false");
+      btn.innerHTML = '<span class="badge" aria-hidden="true">✓</span>';
+      btn.addEventListener("click", function(){
+        if (selected[idx]){ delete selected[idx]; btn.classList.remove("selected"); btn.setAttribute("aria-pressed","false"); }
+        else { selected[idx]=true; btn.classList.add("selected"); btn.setAttribute("aria-pressed","true"); }
+        verifyBtn.disabled = Object.keys(selected).length === 0;
+      });
+      grid.appendChild(btn);
+    });
+    body.innerHTML = ""; body.appendChild(grid);
+    verifyBtn.disabled = true;
+    state = { type:"color", check:function(){
+      for (var i=0;i<tiles.length;i++) if (!!selected[i] !== tiles[i].correct) return false;
+      return true;
+    }};
+  }
+
+  /* ---------- 順番タップ ---------- */
+  function makeOrderChallenge(){
+    var nums = shuffle([1,2,3,4,5,6,7,8,9]);
+    var next = 1, ok = true;
+    headSmall.textContent = "数字を小さい順に押してください";
+    headBig.textContent = "1から9まで順番に";
+    headHint.textContent = "押し終わったら「確認」を押してください";
+    var grid = document.createElement("div"); grid.className = "grid";
+    nums.forEach(function(n){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "tile";
+      btn.setAttribute("aria-label", String(n));
+      btn.innerHTML = '<span class="num">' + n + '</span>';
+      btn.addEventListener("click", function(){
+        if (btn.classList.contains("done")) return;
+        if (n !== next) ok = false;
+        next++;
+        btn.classList.add("done");
+        btn.disabled = true;
+        verifyBtn.disabled = next <= 9;
+      });
+      grid.appendChild(btn);
+    });
+    body.innerHTML = ""; body.appendChild(grid);
+    verifyBtn.disabled = true;
+    state = { type:"order", check:function(){ return ok && next > 9; } };
+  }
+
+  /* ---------- 制御 ---------- */
+  function newChallenge(){
+    msg.className = "msg ng";
+    msg.textContent = "";
+    pick([makeTextChallenge, makeMathChallenge,
+          makeCountChallenge, makeColorChallenge, makeOrderChallenge])();
+  }
+
+  function openChallenge(){
+    success.classList.remove("open");
+    challenge.classList.add("open");
+    newChallenge();
+  }
+
+  function verify(){
+    if (!state) return;
+    if (state.check()){
+      solved = true;
+      challenge.classList.remove("open");
+      checkbox.classList.remove("loading");
+      checkbox.classList.add("done");
+      widgetLabel.textContent = "認証済みです";
+      successDetail.textContent = attempts === 0
+        ? "一発で人間であることが確認できました（たぶん）。"
+        : attempts + "回まちがえたけど、人間であることが確認できました（たぶん）。";
+      success.classList.add("open");
+    } else {
+      attempts++;
+      msg.textContent = "ちがいます。新しい問題でもう一度どうぞ。";
+      msg.classList.add("show");
+      challenge.classList.remove("shake");
+      void challenge.offsetWidth; // アニメーション再始動
+      challenge.classList.add("shake");
+      newChallengeKeepMsg();
+    }
+  }
+  function newChallengeKeepMsg(){
+    var text = msg.textContent;
+    newChallenge();
+    msg.textContent = text;
+    msg.classList.add("show");
+  }
+
+  checkbox.addEventListener("click", function(){
+    if (solved || checkbox.classList.contains("loading")) return;
+    if (challenge.classList.contains("open")) return;
+    checkbox.classList.add("loading");
+    setTimeout(function(){
+      checkbox.classList.remove("loading");
+      openChallenge();
+    }, 650);
+  });
+
+  verifyBtn.addEventListener("click", verify);
+  refreshBtn.addEventListener("click", function(){
+    msg.className = "msg ng";
+    newChallenge();
+  });
+  againBtn.addEventListener("click", function(){
+    solved = false;
+    attempts = 0;
+    checkbox.classList.remove("done");
+    widgetLabel.textContent = "私はロボットではありません";
+    success.classList.remove("open");
+    checkbox.classList.add("loading");
+    setTimeout(function(){
+      checkbox.classList.remove("loading");
+      openChallenge();
+    }, 500);
+  });
+
+
+  var modal = document.getElementById("modal");
+  var modalTitle = document.getElementById("modalTitle");
+  var modalBody = document.getElementById("modalBody");
+  var DOCS = {
+    privacy: { title:"プライバシーポリシー", body:"<p>YukiCAPTCHAは、bot対策のためにチャレンジの回答、トークンの発行・検証結果、アクセス時刻、レート制限のための集計情報を処理します。</p><p>パスワードや個人を特定する情報は収集しません。収集した情報は、不正利用の防止とサービスの安定運用のためにのみ利用し、第三者に販売しません。</p><p>このデモページはサーバーに何も送信しません（アイコン画像の読み込みを除く）。</p>" },
+    terms: { title:"利用規約", body:"<p>YukiCAPTCHAは、サイト運営者がbot対策として利用するためのサービスです。利用者は、不正アクセスやサービスの妨害、検証の回避を目的とした利用をしてはいけません。</p><p>本サービスは現状有姿で提供され、完全なbot防止を保証しません。利用によって生じた損害について、運営者は責任を負いません。</p><p>規約は予告なく変更される場合があります。</p>" }
+  };
+  function openDoc(key){
+    modalTitle.textContent = DOCS[key].title;
+    modalBody.innerHTML = DOCS[key].body;
+    modal.classList.add("open");
+  }
+  document.getElementById("privacyLink").addEventListener("click", function(e){ e.preventDefault(); openDoc("privacy"); });
+  document.getElementById("termsLink").addEventListener("click", function(e){ e.preventDefault(); openDoc("terms"); });
+  document.getElementById("modalClose").addEventListener("click", function(){ modal.classList.remove("open"); });
+  modal.addEventListener("click", function(e){ if (e.target === modal) modal.classList.remove("open"); });
+
+  /* このページ自体を単体HTMLとしてダウンロード */
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "yukicaptcha-demo.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+})();
+</script>
+</body>
+</html>
