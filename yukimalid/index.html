@@ -44,8 +44,15 @@
     <p id="who"></p>
     <div id="verifyBox" hidden>
       <p id="verified"></p>
-      <button id="verifyBtn">確認メールを再送する</button>
-      <button id="verifyReloadBtn" type="button">確認が終わったらここを押す</button>
+      <div id="emailCodeBox" hidden>
+        <p>6桁の確認コードでも確認できます。コードは support@yukimal.mydns.jp から送ります。</p>
+        <button id="sendCodeBtn" type="button">確認コードを送信する</button>
+        <input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6桁の確認コード">
+        <button id="verifyCodeBtn" type="button">コードで確認する</button>
+        <p id="emailCodeMsg"></p>
+      </div>
+      <button id="verifyBtn">確認メール（リンク）を再送する</button>
+      <button id="verifyReloadBtn" type="button">リンクで確認が終わったらここを押す</button>
     </div>
     <p id="verifiedOk" hidden>✓ メールアドレスは確認済みです。</p>
     <section id="notificationsBox">
