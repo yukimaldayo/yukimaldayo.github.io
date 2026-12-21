@@ -1,0 +1,21 @@
+body { font-family: sans-serif; margin: 0; background: #f7f9fb; color: #222; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+section { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 18px; margin: 18px 0; }
+label { display: block; margin: 12px 0; font-size: 14px; }
+input[type="text"], input[type="password"], textarea {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 6px;
+  padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px;
+}
+button {
+  border: 1px solid #1e88e5; background: #1e88e5; color: #fff; font-weight: bold;
+  border-radius: 6px; padding: 10px 16px; cursor: pointer; font-size: 14px;
+}
+pre { background: #263238; color: #eceff1; padding: 14px; border-radius: 8px; overflow-x: auto; }
+code { word-break: break-all; }
+.result { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 12px; margin-top: 14px; word-break: break-all; }
+.error { color: #c62828; min-height: 1em; }
+#demoWidget { margin-top: 16px; }
+footer { text-align: center; margin-top: 24px; font-size: 14px; }
+#modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
+#modal[hidden] { display: none; }
+#modalBox { background: #fff; border-radius: 10px; padding: 20px; max-width: 560px; width: calc(100% - 32px); max-height: 80vh; overflow-y: auto; }
