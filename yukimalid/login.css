@@ -165,3 +165,6 @@ button.conversation-btn { text-align:left; height:auto; }
 .badge-bot { background: #374151; }
 #botSample { text-align: left; white-space: pre-wrap; word-break: break-all; background: rgba(0,0,0,.06); padding: .6em; border-radius: .5em; font-size: .85em; }
 #botTokenValue { width: 100%; }
+
+/* メンション */
+.msg-mention { color:#1d9bf0; font-weight:bold; text-decoration:none; background:rgba(29,155,240,.12); border-radius:4px; padding:0 2px; }
