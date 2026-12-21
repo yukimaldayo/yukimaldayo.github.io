@@ -42,6 +42,15 @@
     <img id="icon" alt="アイコン" width="80" height="80" hidden>
     <div id="initialIcon" hidden></div>
     <p id="who"></p>
+    <nav id="mainNav" aria-label="メインメニュー">
+      <a id="myProfileLink" class="nav-btn" href="profile.html">プロフィール</a>
+      <a class="nav-btn" href="dm.html">DM <span id="dmUnreadBadge" class="unread-badge" hidden></span></a>
+      <a class="nav-btn" href="../support/">サポート <span id="supportUnreadBadge" class="unread-badge" hidden></span></a>
+    </nav>
+    <section id="codeGateBox" hidden>
+      <h2>確認コード認証</h2>
+      <p id="codeGateReason"></p>
+    </section>
     <div id="verifyBox" hidden>
       <p id="verified"></p>
       <div id="emailCodeBox" hidden>
@@ -55,13 +64,12 @@
       <button id="verifyReloadBtn" type="button">リンクで確認が終わったらここを押す</button>
     </div>
     <p id="verifiedOk" hidden>✓ メールアドレスは確認済みです。</p>
+    <div id="accountMain">
     <section id="notificationsBox">
       <h2>通知 <span id="notificationBadge" class="unread-badge" hidden></span></h2>
       <ul id="notificationsList"></ul>
       <p id="notificationsEmpty" hidden>通知はまだありません。</p>
       <button id="markAllReadBtn" type="button">すべて既読にする</button>
-      <p><a href="../support/">サポートを開く</a> <span id="supportUnreadBadge" class="unread-badge" hidden></span></p>
-      <p><a href="dm.html">DMを開く</a> <span id="dmUnreadBadge" class="unread-badge" hidden></span></p>
     </section>
 
     <section id="usernameSetup" hidden>
@@ -74,7 +82,6 @@
     <section id="profileBox" hidden>
       <h2>公開プロフィール</h2>
       <p id="publicId"></p>
-      <p><a id="myProfileLink" href="profile.html">自分の公開プロフィールを見る</a></p>
       <p id="registeredAt"></p>
       <input id="displayName" type="text" placeholder="表示名" maxlength="40">
       <textarea id="bio" placeholder="自己紹介（300文字まで）" maxlength="300" rows="4"></textarea>
@@ -99,6 +106,7 @@
       <button id="backgroundRemoveBtn" type="button" hidden>背景画像を削除する</button>
       <h3>プライバシー設定</h3>
       <label class="check"><input id="showFriends" type="checkbox" checked> プロフィールにフレンド一覧を表示する</label>
+      <label class="check"><input id="emailCodeAlways" type="checkbox"> 常にログイン時に6桁確認コード認証をする（新しいブラウザセッションごとに要求します）</label>
       <label>DMを受け付ける範囲
         <select id="dmFrom">
           <option value="everyone">全員</option>
@@ -184,8 +192,9 @@
       <p id="loginHistoryEmpty" hidden>まだログイン履歴はありません。</p>
     </section>
 
-    <button id="logoutBtn">ログアウト</button>
     <button id="deleteBtn">アカウントを削除する</button>
+    </div>
+    <button id="logoutBtn">ログアウト</button>
   </div>
 
   <p id="msg"></p>

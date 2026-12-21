@@ -151,3 +151,13 @@ button.conversation-btn { text-align:left; height:auto; }
   max-width: 90vw; width: 360px;
 }
 .session-confirm-box button { min-height: 44px; margin: 8px 4px 0; }
+
+/* メインナビ・確認コードゲート */
+#mainNav { display:flex; gap:8px; margin:16px 0; }
+#mainNav .nav-btn { flex:1; display:block; padding:12px 4px; min-height:44px; box-sizing:border-box;
+  border:2px solid var(--theme); border-radius:8px; color:var(--theme); font-weight:bold;
+  text-decoration:none; text-align:center; }
+#mainNav .nav-btn:hover { background:var(--theme); color:#fff; }
+#codeGateBox { border:2px solid #dc2626; background:#fff5f5; border-radius:8px; padding:12px; text-align:left; }
+#codeGateReason { font-weight:bold; line-height:1.7; }
+#loggedIn.gated #mainNav, #loggedIn.gated #accountMain { display:none; }
