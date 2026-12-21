@@ -63,3 +63,32 @@ button.badge:focus-visible { outline: 2px solid #1d9bf0; outline-offset: 2px; }
 .badge-detail-close { width: 100%; margin: 0; min-height: 48px; font-size: 16px;
   border: none; border-radius: 8px; background: #eee; cursor: pointer; }
 .badge-detail-close:hover { background: #e0e0e0; }
+
+
+/* ---- 2026-12-21 機能追加 ---- */
+:root { --theme: #1d9bf0; }
+#verifyBox { border: 2px solid #d97706; background: #fffbeb; border-radius: 8px; padding: 12px; margin: 16px 0; }
+#verified { font-weight: bold; color: #92400e; }
+#verifiedOk { color: #16a34a; font-weight: bold; }
+#themePresets { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+button.theme-preset { width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #ccc; }
+#themeColor { width: 64px; height: 40px; padding: 2px; }
+#backgroundPreview { display: block; width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin: 8px 0; }
+#loginHistoryList { padding-left: 20px; line-height: 1.8; font-size: 14px; }
+body.has-background { background-size: cover; background-position: center; background-attachment: fixed; }
+.profile-card { border-top: 6px solid var(--theme); border-radius: 12px; padding: 20px 16px; }
+body.has-background .profile-card { background: rgba(255,255,255,.92); box-shadow: 0 4px 24px rgba(0,0,0,.25); }
+.profile-card h2 { color: var(--theme); }
+#followBtn { background: var(--theme); color: #fff; border: none; border-radius: 999px; font-weight: bold; }
+#followBtn[data-state="following"] { background: #fff; color: var(--theme); border: 2px solid var(--theme); }
+#followBtn:disabled { opacity: .6; cursor: default; }
+#badges .badge { box-shadow: 0 0 0 2px var(--theme); }
+.follow-count-btns { display: flex; gap: 8px; }
+.follow-count-btns button { flex: 1; }
+#followList, #achievementsList { list-style: none; padding: 0; text-align: left; }
+.follow-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.follow-icon { border-radius: 50%; object-fit: cover; }
+.achievement-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #eee; }
+.achievement-icon { border-radius: 8px; object-fit: cover; }
+.achievement-date, .achievement-extra { font-size: 13px; color: #666; }
+section h3 { text-align: center; }

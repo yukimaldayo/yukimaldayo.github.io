@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="login.css">
 </head>
 <body>
-<div class="box">
+<div class="box profile-card" id="profileCard">
   <h1>Yukimal ID</h1>
 
   <p id="loading">読み込み中です。</p>
@@ -21,6 +21,22 @@
     <p id="username"></p>
     <p id="badges"></p>
     <p id="bio"></p>
+    <button id="followBtn" type="button" hidden>フォローする</button>
+    <p id="followCounts"></p>
+    <div class="follow-count-btns">
+      <button id="followingListBtn" type="button">フォロー中一覧</button>
+      <button id="followersListBtn" type="button">フォロワー一覧</button>
+    </div>
+    <section id="followListBox" hidden>
+      <h3 id="followListTitle"></h3>
+      <ul id="followList"></ul>
+      <p id="followListEmpty" hidden>まだいません。</p>
+    </section>
+    <section id="achievementsBox">
+      <h3>実績</h3>
+      <ul id="achievementsList"></ul>
+      <p id="achievementsEmpty" hidden>まだ実績はありません</p>
+    </section>
   </div>
 
   <p id="msg"></p>

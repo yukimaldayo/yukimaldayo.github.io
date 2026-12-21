@@ -16,19 +16,31 @@
   <p id="loading">読み込み中です。</p>
   <div id="loggedOut" hidden>
     <button id="googleBtn">Googleでログイン</button>
+    <button id="githubBtn">GitHubでログイン</button>
     <p>または、メールアドレスでログインしてください。</p>
     <input id="email" type="email" placeholder="メールアドレス">
     <input id="password" type="password" placeholder="パスワード（6文字以上）">
     <button id="loginBtn">ログイン</button>
     <button id="registerBtn">新しく登録する</button>
+    <button id="forgotBtn" type="button">パスワードを忘れた方はこちら</button>
+    <section id="resetBox" hidden>
+      <h2>パスワードの再設定</h2>
+      <p>登録したメールアドレスを入力してください。再設定用のリンクをメールで送ります。</p>
+      <input id="resetEmail" type="email" placeholder="メールアドレス" autocomplete="email">
+      <button id="resetBtn" type="button">再設定メールを送る</button>
+    </section>
   </div>
 
   <div id="loggedIn" hidden>
     <img id="icon" alt="アイコン" width="80" height="80" hidden>
     <div id="initialIcon" hidden></div>
     <p id="who"></p>
-    <p id="verified"></p>
-    <button id="verifyBtn">確認メールを送る</button>
+    <div id="verifyBox" hidden>
+      <p id="verified"></p>
+      <button id="verifyBtn">確認メールを再送する</button>
+      <button id="verifyReloadBtn" type="button">確認が終わったらここを押す</button>
+    </div>
+    <p id="verifiedOk" hidden>✓ メールアドレスは確認済みです。</p>
 
     <section id="usernameSetup" hidden>
       <h2>ユーザー名を決めてください</h2>
@@ -45,6 +57,15 @@
       <textarea id="bio" placeholder="自己紹介（300文字まで）" maxlength="300" rows="4"></textarea>
       <label class="check"><input id="isDeveloper" type="checkbox"> 開発者アカウントにする</label>
       <input id="iconFile" type="file" accept="image/*">
+      <label>テーマ色
+        <input id="themeColor" type="color" value="#1d9bf0">
+      </label>
+      <div id="themePresets" aria-label="テーマ色のプリセット"></div>
+      <label>プロフィール背景画像（GIFは140KB以下）
+        <input id="backgroundFile" type="file" accept="image/*">
+      </label>
+      <img id="backgroundPreview" alt="背景画像のプレビュー" hidden>
+      <button id="backgroundRemoveBtn" type="button" hidden>背景画像を削除する</button>
       <button id="profileBtn">プロフィールを保存する</button>
     </section>
 
@@ -52,6 +73,33 @@
       <h2>アカウントの状態</h2>
       <p id="moderationText"></p>
       <p>内容に心当たりがない場合は、サポートで「異議申し立て」を選んで連絡してください。</p>
+    </section>
+
+    <section id="providersBox">
+      <h2>アカウント連携</h2>
+      <p id="providersText"></p>
+      <button id="linkGoogleBtn" type="button">Googleアカウントを連携する</button>
+      <button id="linkGithubBtn" type="button">GitHubアカウントを連携する</button>
+      <button id="unlinkGoogleBtn" type="button" hidden>Google連携を解除する</button>
+      <button id="unlinkGithubBtn" type="button" hidden>GitHub連携を解除する</button>
+    </section>
+
+    <section id="passwordBox">
+      <h2>パスワード変更</h2>
+      <p id="passwordNote"></p>
+      <div id="passwordFields">
+        <input id="currentPassword" type="password" placeholder="現在のパスワード" autocomplete="current-password">
+        <input id="newPassword" type="password" placeholder="新しいパスワード（6文字以上）" autocomplete="new-password">
+        <input id="newPasswordConfirm" type="password" placeholder="新しいパスワード（確認）" autocomplete="new-password">
+        <button id="changePasswordBtn" type="button">パスワードを変更する</button>
+      </div>
+    </section>
+
+    <section id="loginHistoryBox">
+      <h2>ログイン履歴</h2>
+      <p>直近20件まで表示します。</p>
+      <ul id="loginHistoryList"></ul>
+      <p id="loginHistoryEmpty" hidden>まだログイン履歴はありません。</p>
     </section>
 
     <button id="logoutBtn">ログアウト</button>
