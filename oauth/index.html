@@ -29,17 +29,26 @@
   </section>
 
   <section>
-    <h2>2. 登録済みアプリ</h2>
+    <h2>2. 登録済みアプリ（あなたが登録したアプリ）</h2>
+    <p>こちらは、開発者としてあなたご自身が登録したアプリの一覧です。</p>
     <div id="appList"><p>ログインすると、登録済みアプリが表示されます。</p></div>
   </section>
 
   <section>
-    <h2>3. 導入方法</h2>
+    <h2>3. 連携済みアプリ（あなたがログインを許可したアプリ）</h2>
+    <p>こちらは、上の「登録済みアプリ」とは別のものです。他のサイトやアプリで「Yukimal IDでログイン」を許可したアプリの一覧が表示されます。連携を取り消すと、そのアプリは今後あなたのYukimal IDでログインできなくなります（もう一度使いたい場合は、そのアプリの認可画面で改めて許可してください）。</p>
+    <p>なお、この一覧の機能が追加される前に連携したアプリは記録が無いため、ここには表示されません。そのアプリで一度ログインし直す（許可し直す）と記録され、ここから取り消せるようになります。</p>
+    <p class="msg" id="consentMsg"></p>
+    <div id="consentList"><p>ログインすると、連携済みアプリが表示されます。</p></div>
+  </section>
+
+  <section>
+    <h2>4. 導入方法</h2>
     <p>ログインボタンから、次の認可ページへユーザーを移動させてください。</p>
     <pre>https://yukimaldayo.github.io/oauth/authorize/?client_id=あなたのclientId&amp;redirect_uri=登録したURI&amp;state=ランダムな文字列</pre>
     <p>ユーザーが許可すると、<code>redirect_uri?code=コード&amp;state=送った値</code> へ戻ります。stateが一致することを必ず確認してください。</p>
     <p>その後、あなたのサーバーからコードをプロフィールに交換してください（clientSecretはサーバー側でのみ使用し、ブラウザに置かないでください）。</p>
-    <pre>POST https://script.google.com/macros/s/AKfycbzi0iMS9AeAIZrtpdTVxwtr6WhZ9woJKVZH_5IEZOGenFH78S1TLgs17j00-GHpqHvNvw/exec
+    <pre>POST （Apps ScriptのウェブアプリURL）
 {
   "action": "token",
   "clientId": "あなたのclientId",
