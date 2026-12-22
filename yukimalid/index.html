@@ -103,6 +103,7 @@
       <h2>公開プロフィール</h2>
       <p id="publicId"></p>
       <p id="registeredAt"></p>
+      <div id="profileQrBox"></div>
       <input id="displayName" type="text" placeholder="表示名" maxlength="40">
       <textarea id="bio" placeholder="自己紹介（300文字まで）" maxlength="300" rows="4"></textarea>
       <label class="check"><input id="isDeveloper" type="checkbox"> 開発者アカウントにする</label>
@@ -127,6 +128,15 @@
           <input id="botTokenValue" type="text" readonly autocomplete="off">
           <button id="botTokenCopyBtn" type="button">トークンをコピーする</button>
         </div>
+        <h3>スラッシュコマンド</h3>
+        <p>DMで使えるスラッシュコマンドを登録できます。コマンド名に先頭の / は付けないでください（例: ping）。最大20件まで登録でき、下の「プロフィールを保存する」で保存されます。</p>
+        <ul id="botCommandsList"></ul>
+        <p id="botCommandsEmpty">登録されているコマンドはまだありません。</p>
+        <p id="botCommandsCount"></p>
+        <input id="botCommandName" type="text" placeholder="コマンド名（例: ping）" maxlength="33" autocomplete="off">
+        <input id="botCommandDescription" type="text" placeholder="説明（100文字まで）" maxlength="100" autocomplete="off">
+        <button id="botCommandAddBtn" type="button">コマンドを追加する</button>
+        <p id="botCommandMsg"></p>
         <h3>Bot API サンプルコード</h3>
         <pre id="botSample"></pre>
       </div>
@@ -152,6 +162,7 @@
       <label class="check"><input id="showFriends" type="checkbox" checked> プロフィールにフレンド一覧を表示する</label>
       <label class="check"><input id="emailCodeAlways" type="checkbox"> 常にログイン時に6桁確認コード認証をする（新しいブラウザセッションごとに要求します）</label>
       <label class="check"><input id="mentionEmailNotify" type="checkbox"> DMでメンションされたときにメールで通知する（既定はOFFです。メッセージ本文はメールに含まれません）</label>
+      <label class="check"><input id="loginEmailNotify" type="checkbox" checked> 新しい端末でログインしたときにメールで通知する（既定はONです）</label>
       <label>DMを受け付ける範囲
         <select id="dmFrom">
           <option value="everyone">全員</option>
